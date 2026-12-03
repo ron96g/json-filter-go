@@ -1,0 +1,31 @@
+internal/filterdoc/json.go
+  s_49b3756f77dcbf::t_2366d49e6aed15 1-346
+internal/filterdoc/oracle_test.go
+  s_49b3756f77dcbf::t_a585bb0cb6492b 1-107
+internal/filterdoc/testdata/jackson-oracle.json
+  s_49b3756f77dcbf::t_3c466ae0201f3f 1-1139
+internal/filterdoc/testdata/oracle/Doc.java
+  s_49b3756f77dcbf::t_68e0fcd4b59246 1-45
+internal/filterdoc/testdata/oracle/corpus.py
+  s_49b3756f77dcbf::t_d71de53b1c4576 1-33
+internal/filterdoc/testdata/oracle/gen.sh
+  s_49b3756f77dcbf::t_3104c6aee2e318 1-24
+internal/filterdoc/yaml.go
+  s_49b3756f77dcbf::t_45d119c21275e4 1-364
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "f7320e0c66879abac0f94f40991d575d25a309f9",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
