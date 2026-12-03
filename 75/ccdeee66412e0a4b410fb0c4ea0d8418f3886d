@@ -1,0 +1,21 @@
+.github/workflows/conformance.yml
+  s_49b3756f77dcbf::t_09f2b1f1092e17 75-129
+REUSE.toml
+  s_49b3756f77dcbf::t_cc5ce27f688479 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "75ccdeee66412e0a4b410fb0c4ea0d8418f3886d",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
