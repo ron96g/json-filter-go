@@ -3756,6 +3756,67 @@
           }
         }
       ]
+    },
+    {
+      "id": "path.function-error",
+      "title": "Path functions that cannot compute a value raise a JsonPath error",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "or": [
+          {
+            "eq": {
+              "field": "$.empty.sum()",
+              "value": 0
+            }
+          },
+          {
+            "eq": {
+              "field": "$.strings.avg()",
+              "value": 0
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "empty": [],
+            "strings": [
+              "a"
+            ]
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "JSONPATH_ERROR"
+                }
+              },
+              {
+                "operatorName": "equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "JSONPATH_ERROR"
+                }
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@
   "runtime": "Eclipse Adoptium 21.0.13.1",
   "upstreamCommit": "ff38a577af6c4ef891789163d55d079a89ec842a"
  },
- "suiteSha256": "59f73e74547ccbf4c94dbffdc3cea8c4997d117272d2c9f4ba596edc8cb7abf8",
+ "suiteSha256": "4e5f388546bf5b6f130d23eb52bfc964bb2e460c6a3874124cbf715a6885cb06",
  "responses": {
   "structure.comparison-root": {
    "id": "structure.comparison-root",
@@ -14025,6 +14025,78 @@
     "childOperators": []
    }
   },
+  "path.function-error#doc": {
+   "id": "path.function-error#doc",
+   "build": {
+    "ok": true
+   },
+   "serialize": {
+    "ok": true,
+    "value": {
+     "or": [
+      {
+       "eq": {
+        "field": "$.empty.sum()",
+        "value": 0
+       }
+      },
+      {
+       "eq": {
+        "field": "$.strings.avg()",
+        "value": 0
+       }
+      }
+     ]
+    }
+   },
+   "validate": {
+    "valid": true
+   },
+   "isValidFilter": {
+    "valid": true
+   },
+   "evaluate": {
+    "operatorName": "or",
+    "match": false,
+    "causeDescription": "No child-operator matched.",
+    "exception": null,
+    "operator": null,
+    "childOperators": [
+     {
+      "operatorName": "equal",
+      "match": false,
+      "causeDescription": null,
+      "exception": {
+       "code": "JSONPATH_ERROR",
+       "detail": "Aggregation function attempted to calculate value using empty array"
+      },
+      "operator": {
+       "eq": {
+        "field": "$.empty.sum()",
+        "value": 0
+       }
+      },
+      "childOperators": []
+     },
+     {
+      "operatorName": "equal",
+      "match": false,
+      "causeDescription": null,
+      "exception": {
+       "code": "JSONPATH_ERROR",
+       "detail": "Aggregation function attempted to calculate value using empty array"
+      },
+      "operator": {
+       "eq": {
+        "field": "$.strings.avg()",
+        "value": 0
+       }
+      },
+      "childOperators": []
+     }
+    ]
+   }
+  },
   "numbers.int-boundaries#same-literals": {
    "id": "numbers.int-boundaries#same-literals",
    "build": {
@@ -15288,6 +15360,43 @@
     "childOperators": []
    }
   },
+  "payload.number-format#long-int-control-char": {
+   "id": "payload.number-format#long-int-control-char",
+   "build": {
+    "ok": true
+   },
+   "serialize": {
+    "ok": true,
+    "value": {
+     "eq": {
+      "field": "$.a",
+      "value": 1
+     }
+    }
+   },
+   "validate": {
+    "valid": true
+   },
+   "isValidFilter": {
+    "valid": true
+   },
+   "evaluate": {
+    "operatorName": "equal",
+    "match": false,
+    "causeDescription": null,
+    "exception": {
+     "code": "INVALID_PAYLOAD",
+     "detail": "For input string: \"11111111\u0001\""
+    },
+    "operator": {
+     "eq": {
+      "field": "$.a",
+      "value": 1
+     }
+    },
+    "childOperators": []
+   }
+  },
   "construct.valid-tree#match": {
    "id": "construct.valid-tree#match",
    "build": {
@@ -15673,6 +15782,70 @@
     }
    }
   },
+  "construct.escaping-child": {
+   "id": "construct.escaping-child",
+   "build": {
+    "ok": true
+   },
+   "serialize": {
+    "ok": true,
+    "value": {
+     "or": [
+      {
+       "and": [
+        {
+         "rx": {
+          "field": "$.a",
+          "value": 5
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "validate": {
+    "valid": null,
+    "escaped": true,
+    "error": {
+     "code": "RUNTIME_TYPE_ERROR",
+     "detail": "java.lang.ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+    }
+   }
+  },
+  "construct.short-circuit-validation": {
+   "id": "construct.short-circuit-validation",
+   "build": {
+    "ok": true
+   },
+   "serialize": {
+    "ok": true,
+    "value": {
+     "and": [
+      {
+       "eq": {
+        "field": "$[",
+        "value": 1
+       }
+      },
+      {
+       "rx": {
+        "field": "$.a",
+        "value": 5
+       }
+      }
+     ]
+    }
+   },
+   "validate": {
+    "valid": false,
+    "operator": "and",
+    "error": {
+     "code": "CHILDREN_INVALID",
+     "message": "One or more children are not valid"
+    }
+   }
+  },
   "construct.empty-logic": {
    "id": "construct.empty-logic",
    "build": {
@@ -15961,6 +16134,191 @@
     },
     "operator": {
      "gt": {
+      "field": "$.a",
+      "value": null
+     }
+    },
+    "childOperators": []
+   }
+  },
+  "construct.null-value-rx#string": {
+   "id": "construct.null-value-rx#string",
+   "build": {
+    "ok": true
+   },
+   "serialize": {
+    "ok": true,
+    "value": {
+     "rx": {
+      "field": "$.a",
+      "value": null
+     }
+    }
+   },
+   "validate": {
+    "valid": null,
+    "escaped": true,
+    "error": {
+     "code": "NULL_EXPECTED_VALUE",
+     "detail": "java.lang.NullPointerException: Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+    }
+   },
+   "evaluate": {
+    "operatorName": "regex",
+    "match": false,
+    "causeDescription": null,
+    "exception": {
+     "code": "NULL_EXPECTED_VALUE",
+     "detail": "Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+    },
+    "operator": {
+     "rx": {
+      "field": "$.a",
+      "value": null
+     }
+    },
+    "childOperators": []
+   }
+  },
+  "construct.null-value-rx#number": {
+   "id": "construct.null-value-rx#number",
+   "build": {
+    "ok": true
+   },
+   "serialize": {
+    "ok": true,
+    "value": {
+     "rx": {
+      "field": "$.a",
+      "value": null
+     }
+    }
+   },
+   "validate": {
+    "valid": null,
+    "escaped": true,
+    "error": {
+     "code": "NULL_EXPECTED_VALUE",
+     "detail": "java.lang.NullPointerException: Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+    }
+   },
+   "evaluate": {
+    "operatorName": "regex",
+    "match": false,
+    "causeDescription": null,
+    "exception": {
+     "code": "TYPE_MISMATCH",
+     "detail": "class java.lang.Integer cannot be cast to class java.lang.CharSequence (java.lang.Integer and java.lang.CharSequence are in module java.base of loader 'bootstrap')"
+    },
+    "operator": {
+     "rx": {
+      "field": "$.a",
+      "value": null
+     }
+    },
+    "childOperators": []
+   }
+  },
+  "construct.null-value-rx#missing": {
+   "id": "construct.null-value-rx#missing",
+   "build": {
+    "ok": true
+   },
+   "serialize": {
+    "ok": true,
+    "value": {
+     "rx": {
+      "field": "$.a",
+      "value": null
+     }
+    }
+   },
+   "validate": {
+    "valid": null,
+    "escaped": true,
+    "error": {
+     "code": "NULL_EXPECTED_VALUE",
+     "detail": "java.lang.NullPointerException: Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+    }
+   },
+   "evaluate": {
+    "operatorName": "regex",
+    "match": false,
+    "causeDescription": null,
+    "exception": {
+     "code": "PATH_NOT_FOUND",
+     "detail": "No results for path: $['a']"
+    },
+    "operator": {
+     "rx": {
+      "field": "$.a",
+      "value": null
+     }
+    },
+    "childOperators": []
+   }
+  },
+  "construct.null-value-in#present": {
+   "id": "construct.null-value-in#present",
+   "build": {
+    "ok": true
+   },
+   "serialize": {
+    "ok": true,
+    "value": {
+     "nin": {
+      "field": "$.a",
+      "value": null
+     }
+    }
+   },
+   "validate": {
+    "valid": true
+   },
+   "evaluate": {
+    "operatorName": "nin",
+    "match": false,
+    "causeDescription": null,
+    "exception": {
+     "code": "NULL_EXPECTED_VALUE",
+     "detail": "Cannot invoke \"java.util.List.stream()\" because \"expectedValue\" is null"
+    },
+    "operator": {
+     "nin": {
+      "field": "$.a",
+      "value": null
+     }
+    },
+    "childOperators": []
+   }
+  },
+  "construct.null-value-in#missing": {
+   "id": "construct.null-value-in#missing",
+   "build": {
+    "ok": true
+   },
+   "serialize": {
+    "ok": true,
+    "value": {
+     "nin": {
+      "field": "$.a",
+      "value": null
+     }
+    }
+   },
+   "validate": {
+    "valid": true
+   },
+   "evaluate": {
+    "operatorName": "nin",
+    "match": false,
+    "causeDescription": null,
+    "exception": {
+     "code": "NULL_EXPECTED_VALUE",
+     "detail": "Cannot invoke \"java.util.List.stream()\" because \"expectedValue\" is null"
+    },
+    "operator": {
+     "nin": {
       "field": "$.a",
       "value": null
      }
