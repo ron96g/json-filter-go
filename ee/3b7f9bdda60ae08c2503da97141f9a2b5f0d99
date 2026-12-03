@@ -1,0 +1,25 @@
+docs/proofs/go-unreachable.json
+  s_49b3756f77dcbf::t_12f6de0b7456a0 1-12
+scripts/differential.py
+  s_49b3756f77dcbf::t_c615aa339398b4 1-167
+scripts/go-conformance.sh
+  s_49b3756f77dcbf::t_a4beb012777966 1-35
+scripts/go_coverage.py
+  s_49b3756f77dcbf::t_56abdef5003e4d 1-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "ee3b7f9bdda60ae08c2503da97141f9a2b5f0d99",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
