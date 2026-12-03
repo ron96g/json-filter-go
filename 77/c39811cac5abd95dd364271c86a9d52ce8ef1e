@@ -1,0 +1,23 @@
+internal/value/value.go
+  s_49b3756f77dcbf::t_c8339f826ad913 1-424
+internal/value/value_test.go
+  s_49b3756f77dcbf::t_b120c4c1f72dad 1-92
+internal/jsonenc/encode.go
+  s_49b3756f77dcbf::t_b58bb7c599d806 1-173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "77c39811cac5abd95dd364271c86a9d52ce8ef1e",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
