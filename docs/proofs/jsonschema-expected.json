@@ -1,0 +1,482 @@
+{
+ "description": "Expected outcome of the conformance suite for the JSON Schema experiment (profile 'match'). Every request not listed must pass. Categories are explained and proven in docs/jsonschema-feasibility.md. scripts/check_expected_results.py fails if the measured outcome differs in any way.",
+ "impl": "jsonschema",
+ "profile": "match",
+ "items": [
+  {
+   "id": "structure.first-key-wins#match",
+   "status": "fail",
+   "category": "P1-member-order"
+  },
+  {
+   "id": "structure.json-trailing-content",
+   "status": "fail",
+   "category": "P5-document-parsing"
+  },
+  {
+   "id": "structure.upstream-dummyTest#objects-are-not-comparable",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "structure.upstream-dummyTest#originator-mismatch",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "values.yaml-special-float-inf",
+   "status": "fail",
+   "category": "P5-document-parsing"
+  },
+  {
+   "id": "values.yaml-special-float-nan",
+   "status": "fail",
+   "category": "P5-document-parsing"
+  },
+  {
+   "id": "eq.int#decimal",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "eq.double#int",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "eq.upstream-tooManyActualValues#two-values",
+   "status": "unsupported",
+   "category": "P3-counting-object-members"
+  },
+  {
+   "id": "eq.upstream-tooManyActualValues#one-value",
+   "status": "unsupported",
+   "category": "P3-counting-object-members"
+  },
+  {
+   "id": "eq.upstream-tooManyActualValues#no-value",
+   "status": "unsupported",
+   "category": "P3-counting-object-members"
+  },
+  {
+   "id": "order.double#int",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "order.zero-sign#negative-zero-is-less",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "rx.case-insensitive-flag#upper",
+   "status": "fail",
+   "category": "P4-regex-dialect"
+  },
+  {
+   "id": "rx.case-insensitive-ascii-only#upper-umlaut",
+   "status": "fail",
+   "category": "P4-regex-dialect"
+  },
+  {
+   "id": "rx.unicode-case#upper-umlaut",
+   "status": "fail",
+   "category": "P4-regex-dialect"
+  },
+  {
+   "id": "rx.dotall#lf",
+   "status": "fail",
+   "category": "P4-regex-dialect"
+  },
+  {
+   "id": "rx.posix-class#ascii",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "rx.posix-class#umlaut",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "rx.java-class#lower",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "rx.java-class#upper",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "rx.horizontal-whitespace#space",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "rx.horizontal-whitespace#nbsp",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "rx.horizontal-whitespace#lf",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "rx.possessive#never",
+   "status": "fail",
+   "category": "P4-regex-dialect"
+  },
+  {
+   "id": "rx.atomic-group#never",
+   "status": "fail",
+   "category": "P4-regex-dialect"
+  },
+  {
+   "id": "rx.character-class-intersection#consonants",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "rx.character-class-intersection#vowel",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "rx.comments-flag#yes",
+   "status": "fail",
+   "category": "P4-regex-dialect"
+  },
+  {
+   "id": "in.typed#double-for-int",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "ct.typed#double",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "path.negative-index#doc",
+   "status": "unsupported",
+   "category": "P6-position-from-end"
+  },
+  {
+   "id": "path.index-union#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.index-union-single-value#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.slice#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.slice-excludes-end#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.slice-from#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.slice-to#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.slice-negative#doc",
+   "status": "unsupported",
+   "category": "P6-position-from-end"
+  },
+  {
+   "id": "path.property-of-array-items-count#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.deep-scan-count#doc",
+   "status": "unsupported",
+   "category": "P3-counting-object-members"
+  },
+  {
+   "id": "path.deep-scan-property-path#doc",
+   "status": "unsupported",
+   "category": "P3-counting-object-members"
+  },
+  {
+   "id": "path.filter-equals#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-string#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-gt#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-exists#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-and#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-or#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-regex#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-in#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-nin#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-root-reference#doc",
+   "status": "unsupported",
+   "category": "P8-cross-instance-comparison"
+  },
+  {
+   "id": "path.filter-no-match#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-objects#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.filter-size#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.function-length#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.function-sum#doc",
+   "status": "unsupported",
+   "category": "P7-arithmetic-aggregate"
+  },
+  {
+   "id": "path.function-max#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "path.multi-property#doc",
+   "status": "unsupported",
+   "category": "E-not-implemented"
+  },
+  {
+   "id": "numbers.int-boundaries#same-literals",
+   "status": "unsupported",
+   "category": "V-validator-limitation"
+  },
+  {
+   "id": "numbers.negative-zero-equality#negative-zero",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "numbers.high-precision#long-literal",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "numbers.decimal-literal-length#19-chars",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "numbers.decimal-literal-length#exponent-19-chars",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "numbers.decimal-literal-length#trailing-zeros",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "numbers.long-min#same-literals",
+   "status": "unsupported",
+   "category": "V-validator-limitation"
+  },
+  {
+   "id": "numbers.exponent-int#exponent-is-double",
+   "status": "fail",
+   "category": "P2-number-identity"
+  },
+  {
+   "id": "numbers.huge#infinity",
+   "status": "unsupported",
+   "category": "V-validator-limitation"
+  },
+  {
+   "id": "numbers.big-integer-order#bigger",
+   "status": "unsupported",
+   "category": "V-validator-limitation"
+  },
+  {
+   "id": "payload.lenient#single-quotes",
+   "status": "fail",
+   "category": "P5-document-parsing"
+  },
+  {
+   "id": "payload.lenient#unquoted-keys",
+   "status": "fail",
+   "category": "P5-document-parsing"
+  },
+  {
+   "id": "payload.lenient#trailing-comma",
+   "status": "fail",
+   "category": "P5-document-parsing"
+  },
+  {
+   "id": "payload.lenient#trailing-garbage",
+   "status": "fail",
+   "category": "P5-document-parsing"
+  },
+  {
+   "id": "payload.lenient#leading-zero",
+   "status": "fail",
+   "category": "P5-document-parsing"
+  },
+  {
+   "id": "construct.valid-tree#match",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.invalid-path#evaluate",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.invalid-regex#evaluate",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.invalid-path-and-regex#evaluate",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.regex-not-string#evaluate",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.and-invalid-child#evaluate",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.or-invalid-child#evaluate",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.nested-invalid",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.empty-logic",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.in-not-list",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.nin-list#not-listed",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.nin-list#listed",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-eq#never-equal",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-eq#value",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-ne#always-different",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-ct#raises",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-nct#raises",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-gt#raises",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-field#evaluate",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.array-value-ordering#type-mismatch",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.names-case-insensitive",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  }
+ ]
+}

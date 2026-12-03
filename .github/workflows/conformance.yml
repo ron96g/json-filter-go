@@ -27,7 +27,9 @@ jobs:
       - name: Runner self-tests
         run: python3 -m unittest discover -s conformance/runner -p 'test_*.py'
       - name: Validate case files against their JSON Schema
-        run: npx --yes ajv-cli@5.0.0 validate --spec=draft2020 --strict=false -s spec/schema/case-file.schema.json -d "conformance/cases/*.json"
+        run: |
+          npx --yes ajv-cli@5.0.0 validate --spec=draft2020 --strict=false -s spec/schema/case-file.schema.json -d "conformance/cases/*.json"
+          npx --yes ajv-cli@5.0.0 compile --spec=draft2020 --strict=false -s spec/schema/filter.schema.json
 
   java-reference:
     name: Java reference (oracle + coverage proof)
@@ -51,3 +53,22 @@ jobs:
         with:
           name: java-reference
           path: build/java/
+
+  jsonschema:
+    name: JSON Schema experiment (expected outcome)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run suite against the JSON Schema adapter
+        run: ./scripts/jsonschema-feasibility.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jsonschema
+          path: build/jsonschema/
