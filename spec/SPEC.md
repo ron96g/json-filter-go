@@ -195,8 +195,11 @@ fraction/exponent is a *double* if its literal has at most 18 characters, otherw
 value. *quirk*
 
 6.10 **Payload documents.** A `null` document, empty or invalid text → `INVALID_PAYLOAD`
-[`payload.invalid`, `payload.scalars#null-document`]. Non-object documents are valid documents
-[`payload.scalars`, `path.root-array-*`].
+[`payload.invalid`, `payload.scalars#null-document`], also when json-smart fails with a number format error
+[`payload.number-format`]. Non-object documents are valid documents [`payload.scalars`, `path.root-array-*`].
+
+6.11 **Path functions** that cannot compute a value (e.g. `sum()` of an empty array, `avg()` of strings) →
+`JSONPATH_ERROR` [`path.function-error`].
 
 ## 7. Programmatic construction
 
@@ -204,8 +207,13 @@ value. *quirk*
 (`INVALID_PATH`, `INVALID_REGEX`) and, for logic operators, `CHILDREN_INVALID` with message
 `One or more children are not valid` [`construct.*`]. Evaluating such operators yields the corresponding
 exception. Validating an `rx` with a non-string regex throws (`escaped`) [`construct.regex-not-string`].
-A `null` expected value never equals anything and makes `ct`/`nct`/ordering raise `NULL_EXPECTED_VALUE`
-[`construct.null-value-*`].
+A `null` expected value never equals anything and makes `ct`/`nct`/ordering/`rx` raise `NULL_EXPECTED_VALUE`
+[`construct.null-value-*`]. `in`/`nin` accept a `null` list; evaluating them raises `NULL_EXPECTED_VALUE` even
+before the field is resolved [`construct.null-value-in`].
+
+7.2 `validate` stops at the first invalid child [`construct.short-circuit-validation`]. An exception thrown while
+validating a child (non-string or `null` regex) propagates through all enclosing logic operators (`escaped`)
+[`construct.escaping-child`, `construct.null-value-rx`]. *quirk*
 
 ## 8. isValidFilter
 
@@ -217,6 +225,7 @@ escape the parser as unchecked exceptions (`RUNTIME_TYPE_ERROR`) escape `isValid
 
 <a name="deviations"></a>
 Implementations other than the reference may deviate only where a case lists a deviation for them, with a reason.
+The deviations of the Go port are described in [docs/deviations.md](../docs/deviations.md).
 Cases tagged `implementation-defined` cover non-standard payload JSON accepted by json-smart's permissive parser
 (single quotes, unquoted keys, trailing commas/garbage, leading zeros, blank input) [`payload.lenient`,
 `payload.invalid#whitespace`].

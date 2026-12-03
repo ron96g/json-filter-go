@@ -40,3 +40,15 @@ These were predicted from the source and confirmed; they are part of the contrac
 * `eq` treats a one-element array as its element; arrays are flattened exactly one level.
 * `ne`, `nin` and `nct` do **not** match when the field is missing (definite path) — the lookup raises.
 * `EvaluationResult.toString()` of an empty logic operator returns `invalid EvaluationResult`.
+
+## Findings while porting to Go (phase 3)
+
+New cases were again written before running them against the reference; all of them were confirmed:
+`payload.number-format`, `path.function-error`, `construct.null-value-rx`, `construct.null-value-in`,
+`construct.escaping-child`, `construct.short-circuit-validation`.
+
+| # | Source | Finding | Resolution |
+|---|--------|---------|------------|
+| 11 | golden record | The Java adapter recorded an `UNCLASSIFIED` error for a `NullPointerException` escaping `validate()` of an `rx` operator without value; the spec check passed because the case did not state a `validate` expectation | The runner now fails every response containing `UNCLASSIFIED` (also during recording); the adapter classifies the exception as `NULL_EXPECTED_VALUE`; the case states the expectation |
+| 12 | differential test | `in`/`nin` built with a `null` list: Java's `(List<?>) null` cast succeeds and evaluation raises `NULL_EXPECTED_VALUE` *before* resolving the field. The Go port rejected the construction | Go fixed; case `construct.null-value-in` added |
+| 13 | differential test | An exception escaping a child's `validate()` propagates through enclosing logic operators; the Go port reported `CHILDREN_INVALID` | Go passes such results through unchanged (deviation D1); cases `construct.escaping-child` and `construct.short-circuit-validation` added |

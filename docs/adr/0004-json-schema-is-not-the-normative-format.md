@@ -17,7 +17,7 @@ conformance suite against a filter-to-schema compiler.
 
 ## Decision
 
-* JSON Schema is **not** used to define or execute filter semantics. 74.9 % of the suite's requests agree, but
+* JSON Schema is **not** used to define or execute filter semantics. 73.4 % of the suite's requests agree, but
   number identity, member order, counting over object members, position-from-end, aggregates and cross-instance
   comparisons are provably inexpressible.
 * The conformance suite stays the language-agnostic definition; the Go port implements it.
