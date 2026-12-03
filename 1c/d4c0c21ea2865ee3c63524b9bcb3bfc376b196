@@ -1,0 +1,46 @@
+adapters/java/build.gradle
+  s_49b3756f77dcbf::t_a2e0c3405e9051 1-109
+adapters/java/src/test/java/de/telekom/jsonfilter/conformance/BindingSurfaceTest.java
+  s_49b3756f77dcbf::t_289d79c1629b06 1-88
+adapters/java/settings.gradle
+  s_49b3756f77dcbf::t_c099f6169ca5fb 1-9
+adapters/java/src/main/java/de/telekom/jsonfilter/conformance/Adapter.java
+  s_49b3756f77dcbf::t_de76fe485aa12a 1-319,324-325,333-346,355-454
+  s_49b3756f77dcbf::t_31d797b47f6620 347-354
+  s_49b3756f77dcbf::t_e0f80139cb40f0 320-323,326-332
+  s_49b3756f77dcbf::t_19280e34b6e768 455-466
+.gitmodules
+  s_49b3756f77dcbf::t_9e3ef65dd8e265 1-7
+adapters/java/gradle/wrapper/gradle-wrapper.jar.license
+  s_49b3756f77dcbf::t_db1194dae221fc 1-3
+adapters/java/gradle/wrapper/gradle-wrapper.properties
+  s_49b3756f77dcbf::t_8b5a1ec54aade5 1-9
+adapters/java/gradlew
+  s_49b3756f77dcbf::t_fc0b9c3cdf9cd0 1-223
+adapters/java/gradlew.bat
+  s_49b3756f77dcbf::t_6625d2409f3527 1-93
+scripts/jacoco_summary.py
+  s_49b3756f77dcbf::t_430af85da502f9 1-61
+scripts/java-adapter.sh
+  s_49b3756f77dcbf::t_d2b59b77872868 1-21
+scripts/java-baseline.sh
+  s_49b3756f77dcbf::t_c1006c47100d9d 1-38
+upstream/JSON-Filter
+  s_49b3756f77dcbf::t_60ff0399251371 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "1cd4c0c21ea2865ee3c63524b9bcb3bfc376b196",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
