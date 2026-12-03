@@ -1,0 +1,640 @@
+{
+  "description": "Parse-time validation of comparison operators: JSON path syntax, regex syntax, value shapes required by an operator.",
+  "cases": [
+    {
+      "id": "validation.regex-invalid",
+      "title": "upstream invalidRegexTest.yaml",
+      "tags": [
+        "invalid",
+        "parse",
+        "regex",
+        "upstream-fixture",
+        "yaml"
+      ],
+      "format": "yaml",
+      "filterText": "and:\n  - rx:\n      field: \"$.foo\"\n      value: \"[\"",
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_REGEX",
+            "message": "Operator of type regex was created, but is not valid",
+            "operator": "regex",
+            "node": {
+              "field": "$.foo",
+              "value": "["
+            }
+          }
+        },
+        "isValidFilter": {
+          "valid": false,
+          "error": {
+            "code": "INVALID_REGEX",
+            "operator": "regex"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.regex-invalid-quantifier",
+      "tags": [
+        "invalid",
+        "parse",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.a",
+          "value": "*a"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_REGEX"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.regex-unbalanced-group",
+      "tags": [
+        "invalid",
+        "parse",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.a",
+          "value": "(a"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_REGEX"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.regex-not-string",
+      "title": "A non-string regex escapes the parser as an unchecked type error",
+      "tags": [
+        "invalid",
+        "parse",
+        "regex",
+        "quirk"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.a",
+          "value": 5
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "RUNTIME_TYPE_ERROR"
+          }
+        },
+        "isValidFilter": {
+          "valid": null,
+          "escaped": true,
+          "error": {
+            "code": "RUNTIME_TYPE_ERROR"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.regex-array",
+      "tags": [
+        "invalid",
+        "parse",
+        "regex",
+        "quirk"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.a",
+          "value": [
+            "a"
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "RUNTIME_TYPE_ERROR"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.regex-invalid-path-first",
+      "title": "For rx the path is validated before the regex",
+      "tags": [
+        "invalid",
+        "parse",
+        "regex",
+        "jsonpath"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.",
+          "value": "["
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "regex"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.in-not-list",
+      "title": "in requires an array value; anything else escapes as an unchecked type error",
+      "tags": [
+        "invalid",
+        "parse",
+        "quirk"
+      ],
+      "filter": {
+        "in": {
+          "field": "$.a",
+          "value": "x"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "RUNTIME_TYPE_ERROR"
+          }
+        },
+        "isValidFilter": {
+          "valid": null,
+          "escaped": true,
+          "error": {
+            "code": "RUNTIME_TYPE_ERROR"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.nin-not-list",
+      "tags": [
+        "invalid",
+        "parse",
+        "quirk"
+      ],
+      "filter": {
+        "nin": {
+          "field": "$.a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "RUNTIME_TYPE_ERROR"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.in-empty-list",
+      "tags": [
+        "valid",
+        "parse"
+      ],
+      "filter": {
+        "in": {
+          "field": "$.a",
+          "value": []
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "serialize": {
+          "ok": true,
+          "value": {
+            "in": {
+              "field": "$.a",
+              "value": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-trailing-dot",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a.",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "message": "Operator of type equal was created, but is not valid",
+            "operator": "equal",
+            "node": {
+              "field": "$.a.",
+              "value": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-root-dot",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "ne": {
+          "field": "$.",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "not equal"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-trailing-deep-scan",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$..",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "contains"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-empty",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "nct": {
+          "field": "",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "not contains"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-open-bracket",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "lt": {
+          "field": "$[",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "less than"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-unterminated-quote",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "le": {
+          "field": "$['a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "less or equal"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-bad-filter",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "gt": {
+          "field": "$.a[?(@.b ==)]",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "greater than"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-bad-index",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "ge": {
+          "field": "$.a[x]",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "greater or equal"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-in-operator",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "in": {
+          "field": "$[",
+          "value": [
+            1
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "in"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-nin-operator",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "nin": {
+          "field": "$[",
+          "value": [
+            1
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "nin"
+          }
+        }
+      }
+    },
+    {
+      "id": "validation.path-without-root",
+      "title": "A path that does not start with $ or @ is implicitly prefixed with $.",
+      "tags": [
+        "valid",
+        "parse",
+        "jsonpath",
+        "quirk"
+      ],
+      "filter": {
+        "eq": {
+          "field": "a.b",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "serialize": {
+          "ok": true,
+          "value": {
+            "eq": {
+              "field": "a.b",
+              "value": 1
+            }
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "match",
+          "payload": {
+            "a": {
+              "b": 1
+            }
+          },
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "validation.path-current-node-root",
+      "tags": [
+        "valid",
+        "parse",
+        "jsonpath",
+        "quirk"
+      ],
+      "filter": {
+        "eq": {
+          "field": "@.a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "match",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "validation.path-root-only",
+      "tags": [
+        "valid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$",
+          "value": "x"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "string-document",
+          "payloadText": "\"x\"",
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "validation.path-leading-whitespace",
+      "tags": [
+        "invalid",
+        "parse",
+        "jsonpath",
+        "quirk"
+      ],
+      "filter": {
+        "eq": {
+          "field": "  $.a  ",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "INVALID_PATH",
+            "operator": "equal"
+          }
+        }
+      },
+      "title": "Leading whitespace is not stripped before the implicit $. prefix is added, so the path is invalid"
+    },
+    {
+      "id": "validation.path-trailing-whitespace",
+      "title": "Trailing whitespace is trimmed",
+      "tags": [
+        "valid",
+        "parse",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a  ",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "match",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    }
+  ]
+}

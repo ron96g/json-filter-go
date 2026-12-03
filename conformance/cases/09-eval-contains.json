@@ -1,0 +1,584 @@
+{
+  "description": "Evaluation of ct and nct: any/none of the actual values (flattened one level) equals the expected value.",
+  "cases": [
+    {
+      "id": "ct.array",
+      "tags": [
+        "evaluate",
+        "ct"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.a",
+          "value": "x"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "contained",
+          "payload": {
+            "a": [
+              "w",
+              "x"
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "absent",
+          "payload": {
+            "a": [
+              "w"
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "empty",
+          "payload": {
+            "a": []
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "scalar-equal",
+          "title": "a single value contains itself",
+          "payload": {
+            "a": "x"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "scalar-substring",
+          "title": "ct is not a substring check",
+          "payload": {
+            "a": "xyz"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "nested",
+          "payload": {
+            "a": [
+              [
+                "x"
+              ]
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "double-nested",
+          "payload": {
+            "a": [
+              [
+                [
+                  "x"
+                ]
+              ]
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "objects-ignored",
+          "payload": {
+            "a": [
+              {
+                "v": "x"
+              }
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "null",
+          "payload": {
+            "a": null
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "missing",
+          "payload": {},
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct.typed",
+      "tags": [
+        "evaluate",
+        "ct",
+        "numbers"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "int",
+          "payload": {
+            "a": [
+              1,
+              2
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "double",
+          "payload": {
+            "a": [
+              1.0
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "string",
+          "payload": {
+            "a": [
+              "1"
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "long",
+          "payload": {
+            "a": [
+              3000000000,
+              1
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct.array-value",
+      "tags": [
+        "evaluate",
+        "ct",
+        "quirk"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.a",
+          "value": [
+            "x"
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "never",
+          "payload": {
+            "a": [
+              "x"
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct.deep-scan",
+      "tags": [
+        "evaluate",
+        "ct",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$..type",
+          "value": "A"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "found",
+          "payload": {
+            "types": [
+              {
+                "type": "A"
+              },
+              {
+                "type": "B"
+              }
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "nested-array-value",
+          "payload": {
+            "x": {
+              "type": [
+                "B",
+                "A"
+              ]
+            }
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "not-found",
+          "title": "indefinite paths without results do not raise",
+          "payload": {
+            "types": [
+              {
+                "kind": "A"
+              }
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "nct.array",
+      "tags": [
+        "evaluate",
+        "nct"
+      ],
+      "filter": {
+        "nct": {
+          "field": "$.a",
+          "value": "x"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "absent",
+          "payload": {
+            "a": [
+              "w"
+            ]
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "contained",
+          "payload": {
+            "a": [
+              "x",
+              "w"
+            ]
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": false,
+            "causeDescription": "Actual value did contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "empty",
+          "payload": {
+            "a": []
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "null",
+          "payload": {
+            "a": null
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "missing",
+          "title": "a missing (definite) field does not satisfy nct",
+          "payload": {},
+          "expect": {
+            "operatorName": "not contains",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "nct.array-value",
+      "tags": [
+        "evaluate",
+        "nct",
+        "quirk"
+      ],
+      "filter": {
+        "nct": {
+          "field": "$.a",
+          "value": [
+            "x"
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "always",
+          "payload": {
+            "a": [
+              "x"
+            ]
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "nct.upstream-blacklist",
+      "tags": [
+        "evaluate",
+        "nct",
+        "upstream-fixture"
+      ],
+      "filter": {
+        "and": [
+          {
+            "nct": {
+              "field": "$..type",
+              "value": "A"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "blacklisted",
+          "title": "upstream nctBlacklist.yaml + blacklistedPayload.json",
+          "payload": {
+            "types": [
+              {
+                "type": "A"
+              },
+              {
+                "type": "B"
+              }
+            ]
+          },
+          "expect": {
+            "operatorName": "and",
+            "match": false,
+            "causeDescription": "Not all child-operators matched.",
+            "operator": null,
+            "childOperators": [
+              {
+                "operatorName": "not contains",
+                "match": false,
+                "causeDescription": "Actual value did contain expected value.",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "not-blacklisted",
+          "title": "upstream noMatchedBlacklistedPayload.json",
+          "payload": {
+            "types": [
+              {
+                "type": "B"
+              },
+              {
+                "type": "C"
+              }
+            ]
+          },
+          "expect": {
+            "operatorName": "and",
+            "match": true,
+            "causeDescription": "",
+            "childOperators": []
+          }
+        },
+        {
+          "name": "no-types",
+          "payload": {},
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    }
+  ]
+}

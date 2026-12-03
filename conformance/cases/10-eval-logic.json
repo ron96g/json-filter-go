@@ -1,0 +1,363 @@
+{
+  "description": "Evaluation of and/or and the shape of evaluation results.",
+  "cases": [
+    {
+      "id": "logic.and",
+      "tags": [
+        "evaluate",
+        "logic"
+      ],
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          },
+          {
+            "eq": {
+              "field": "$.b",
+              "value": 2
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "both",
+          "title": "a matching logic operator reports no children",
+          "payload": {
+            "a": 1,
+            "b": 2
+          },
+          "expect": {
+            "operatorName": "and",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "operator": {
+              "and": [
+                {
+                  "eq": {
+                    "field": "$.a",
+                    "value": 1
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.b",
+                    "value": 2
+                  }
+                }
+              ]
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "first-fails",
+          "title": "a failing logic operator reports all children and no operator",
+          "payload": {
+            "a": 0,
+            "b": 2
+          },
+          "expect": {
+            "operatorName": "and",
+            "match": false,
+            "causeDescription": "Not all child-operators matched.",
+            "operator": null,
+            "childOperators": [
+              {
+                "operatorName": "equal",
+                "match": false,
+                "causeDescription": "Actual value did not equal expected value.",
+                "exception": null,
+                "childOperators": [],
+                "operator": {
+                  "eq": {
+                    "field": "$.a",
+                    "value": 1
+                  }
+                }
+              },
+              {
+                "operatorName": "equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": [],
+                "operator": {
+                  "eq": {
+                    "field": "$.b",
+                    "value": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "both-fail",
+          "title": "all children are evaluated (no short circuit)",
+          "payload": {},
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "PATH_NOT_FOUND"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "PATH_NOT_FOUND"
+                },
+                "childOperators": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "logic.or",
+      "tags": [
+        "evaluate",
+        "logic"
+      ],
+      "filter": {
+        "or": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          },
+          {
+            "eq": {
+              "field": "$.b",
+              "value": 2
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "first",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "operatorName": "or",
+            "match": true,
+            "causeDescription": "",
+            "operator": {
+              "or": [
+                {
+                  "eq": {
+                    "field": "$.a",
+                    "value": 1
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.b",
+                    "value": 2
+                  }
+                }
+              ]
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "second",
+          "payload": {
+            "b": 2
+          },
+          "expect": {
+            "match": true
+          }
+        },
+        {
+          "name": "none",
+          "payload": {
+            "a": 2,
+            "b": 1
+          },
+          "expect": {
+            "operatorName": "or",
+            "match": false,
+            "causeDescription": "No child-operator matched.",
+            "operator": null,
+            "childOperators": [
+              {
+                "operatorName": "equal",
+                "match": false,
+                "causeDescription": "Actual value did not equal expected value.",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "equal",
+                "match": false,
+                "causeDescription": "Actual value did not equal expected value.",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "logic.nested",
+      "tags": [
+        "evaluate",
+        "logic"
+      ],
+      "filter": {
+        "and": [
+          {
+            "or": [
+              {
+                "eq": {
+                  "field": "$.a",
+                  "value": 1
+                }
+              },
+              {
+                "eq": {
+                  "field": "$.b",
+                  "value": 2
+                }
+              }
+            ]
+          },
+          {
+            "ne": {
+              "field": "$.c",
+              "value": 3
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "match",
+          "payload": {
+            "a": 1,
+            "c": 4
+          },
+          "expect": {
+            "match": true
+          }
+        },
+        {
+          "name": "inner-or-fails",
+          "payload": {
+            "a": 0,
+            "b": 0,
+            "c": 4
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "or",
+                "match": false,
+                "operator": null,
+                "childOperators": [
+                  {
+                    "operatorName": "equal",
+                    "match": false,
+                    "causeDescription": "Actual value did not equal expected value.",
+                    "exception": null,
+                    "childOperators": []
+                  },
+                  {
+                    "operatorName": "equal",
+                    "match": false,
+                    "causeDescription": "Actual value did not equal expected value.",
+                    "exception": null,
+                    "childOperators": []
+                  }
+                ]
+              },
+              {
+                "operatorName": "not equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "inner-or-matches",
+          "payload": {
+            "a": 1,
+            "c": 3
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "or",
+                "match": true,
+                "childOperators": [],
+                "operator": {
+                  "or": [
+                    {
+                      "eq": {
+                        "field": "$.a",
+                        "value": 1
+                      }
+                    },
+                    {
+                      "eq": {
+                        "field": "$.b",
+                        "value": 2
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "operatorName": "not equal",
+                "match": false,
+                "causeDescription": "Actual value was equal to unexpected value.",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

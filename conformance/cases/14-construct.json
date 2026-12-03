@@ -1,0 +1,830 @@
+{
+  "description": "Operators built through the programmatic API (ComparisonOperator.instantiate / LogicOperator.instantiate), which performs no validation.",
+  "cases": [
+    {
+      "id": "construct.valid-tree",
+      "tags": [
+        "construct",
+        "valid"
+      ],
+      "construct": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          },
+          {
+            "or": [
+              {
+                "ct": {
+                  "field": "$.t",
+                  "value": "x"
+                }
+              },
+              {
+                "rx": {
+                  "field": "$.s",
+                  "value": "a.*"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": true
+        },
+        "serialize": {
+          "ok": true,
+          "value": {
+            "and": [
+              {
+                "eq": {
+                  "field": "$.a",
+                  "value": 1
+                }
+              },
+              {
+                "or": [
+                  {
+                    "ct": {
+                      "field": "$.t",
+                      "value": "x"
+                    }
+                  },
+                  {
+                    "rx": {
+                      "field": "$.s",
+                      "value": "a.*"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "match",
+          "payload": {
+            "a": 1,
+            "s": "abc"
+          },
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.invalid-path",
+      "title": "Without the parser, invalid operators can be built; validate() reports them",
+      "tags": [
+        "construct",
+        "invalid",
+        "jsonpath"
+      ],
+      "construct": {
+        "eq": {
+          "field": "$[",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": false,
+          "operator": "equal",
+          "error": {
+            "code": "INVALID_PATH"
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "evaluate",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "INVALID_PATH"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.invalid-regex",
+      "tags": [
+        "construct",
+        "invalid",
+        "regex"
+      ],
+      "construct": {
+        "rx": {
+          "field": "$.a",
+          "value": "["
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": false,
+          "operator": "regex",
+          "error": {
+            "code": "INVALID_REGEX"
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "evaluate",
+          "payload": {
+            "a": "["
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "INVALID_REGEX"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.invalid-path-and-regex",
+      "tags": [
+        "construct",
+        "invalid",
+        "regex",
+        "jsonpath"
+      ],
+      "construct": {
+        "rx": {
+          "field": "$.",
+          "value": "["
+        }
+      },
+      "expect": {
+        "validate": {
+          "valid": false,
+          "operator": "regex",
+          "error": {
+            "code": "INVALID_PATH"
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "evaluate",
+          "payload": {
+            "a": "["
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "INVALID_PATH"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.regex-not-string",
+      "title": "validate() of a regex operator with a non-string value throws",
+      "tags": [
+        "construct",
+        "invalid",
+        "regex",
+        "quirk"
+      ],
+      "construct": {
+        "rx": {
+          "field": "$.a",
+          "value": 5
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": null,
+          "escaped": true,
+          "error": {
+            "code": "RUNTIME_TYPE_ERROR"
+          }
+        },
+        "serialize": {
+          "ok": true,
+          "value": {
+            "rx": {
+              "field": "$.a",
+              "value": 5
+            }
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "evaluate",
+          "payload": {
+            "a": "5"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.and-invalid-child",
+      "tags": [
+        "construct",
+        "invalid"
+      ],
+      "construct": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          },
+          {
+            "eq": {
+              "field": "$[",
+              "value": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "validate": {
+          "valid": false,
+          "operator": "and",
+          "error": {
+            "code": "CHILDREN_INVALID",
+            "message": "One or more children are not valid"
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "evaluate",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "INVALID_PATH"
+                },
+                "childOperators": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.or-invalid-child",
+      "title": "an invalid child does not prevent or from matching",
+      "tags": [
+        "construct",
+        "invalid"
+      ],
+      "construct": {
+        "or": [
+          {
+            "eq": {
+              "field": "$[",
+              "value": 1
+            }
+          },
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "validate": {
+          "valid": false,
+          "operator": "or",
+          "error": {
+            "code": "CHILDREN_INVALID",
+            "message": "One or more children are not valid"
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "evaluate",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.nested-invalid",
+      "tags": [
+        "construct",
+        "invalid"
+      ],
+      "construct": {
+        "or": [
+          {
+            "and": [
+              {
+                "eq": {
+                  "field": "$[",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "validate": {
+          "valid": false,
+          "operator": "or",
+          "error": {
+            "code": "CHILDREN_INVALID"
+          }
+        }
+      }
+    },
+    {
+      "id": "construct.empty-logic",
+      "tags": [
+        "construct",
+        "valid"
+      ],
+      "construct": {
+        "or": []
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": true
+        },
+        "serialize": {
+          "ok": true,
+          "empty": true
+        }
+      }
+    },
+    {
+      "id": "construct.in-not-list",
+      "tags": [
+        "construct",
+        "invalid",
+        "quirk"
+      ],
+      "construct": {
+        "in": {
+          "field": "$.a",
+          "value": "x"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "RUNTIME_TYPE_ERROR"
+          }
+        }
+      }
+    },
+    {
+      "id": "construct.nin-list",
+      "tags": [
+        "construct",
+        "valid"
+      ],
+      "construct": {
+        "nin": {
+          "field": "$.a",
+          "value": [
+            "x",
+            1
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "not-listed",
+          "payload": {
+            "a": "y"
+          },
+          "expect": {
+            "operatorName": "nin",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "listed",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "operatorName": "nin",
+            "match": false,
+            "causeDescription": "Actual value was in expected values.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.null-value-eq",
+      "tags": [
+        "construct",
+        "null"
+      ],
+      "construct": {
+        "eq": {
+          "field": "$.a",
+          "value": null
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": true
+        },
+        "serialize": {
+          "ok": true,
+          "value": {
+            "eq": {
+              "field": "$.a",
+              "value": null
+            }
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "never-equal",
+          "payload": {
+            "a": null
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.a\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "value",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.null-value-ne",
+      "tags": [
+        "construct",
+        "null"
+      ],
+      "construct": {
+        "ne": {
+          "field": "$.a",
+          "value": null
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "always-different",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "operatorName": "not equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.null-value-ct",
+      "tags": [
+        "construct",
+        "null",
+        "quirk"
+      ],
+      "construct": {
+        "ct": {
+          "field": "$.a",
+          "value": null
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "raises",
+          "payload": {
+            "a": [
+              1
+            ]
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NULL_EXPECTED_VALUE"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.null-value-nct",
+      "tags": [
+        "construct",
+        "null",
+        "quirk"
+      ],
+      "construct": {
+        "nct": {
+          "field": "$.a",
+          "value": null
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "raises",
+          "payload": {
+            "a": [
+              1
+            ]
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NULL_EXPECTED_VALUE"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.null-value-gt",
+      "tags": [
+        "construct",
+        "null"
+      ],
+      "construct": {
+        "gt": {
+          "field": "$.a",
+          "value": null
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "raises",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "operatorName": "greater than",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NULL_EXPECTED_VALUE"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.null-field",
+      "tags": [
+        "construct",
+        "null",
+        "jsonpath"
+      ],
+      "construct": {
+        "eq": {
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": false,
+          "operator": "equal",
+          "error": {
+            "code": "INVALID_PATH"
+          }
+        },
+        "serialize": {
+          "ok": true,
+          "value": {
+            "eq": {
+              "field": null,
+              "value": 1
+            }
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "evaluate",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "INVALID_PATH"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.array-value-ordering",
+      "tags": [
+        "construct",
+        "valid"
+      ],
+      "construct": {
+        "gt": {
+          "field": "$.a",
+          "value": [
+            1
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "type-mismatch",
+          "payload": {
+            "a": 2
+          },
+          "expect": {
+            "operatorName": "greater than",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.names-case-insensitive",
+      "tags": [
+        "construct",
+        "valid"
+      ],
+      "construct": {
+        "OR": [
+          {
+            "Eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "serialize": {
+          "ok": true,
+          "value": {
+            "or": [
+              {
+                "eq": {
+                  "field": "$.a",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

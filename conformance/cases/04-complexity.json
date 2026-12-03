@@ -1,0 +1,1993 @@
+{
+  "description": "Filter complexity limit (number of operators, default 42).",
+  "cases": [
+    {
+      "id": "complexity.default-42-ok",
+      "title": "upstream notTooComplexFilterTest.yaml: and + 41 children = 42 operators",
+      "tags": [
+        "valid",
+        "parse",
+        "complexity",
+        "upstream-fixture"
+      ],
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "match",
+          "payload": {
+            "equal": "EQUAL_VALUE"
+          },
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "complexity.default-43-final-check",
+      "title": "and + 42 children = 43 operators; detected after parsing, reports the root",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity"
+      ],
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED",
+            "message": "Complexity of the filter exceeds the allowed complexity of 42",
+            "node": {
+              "and": [
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "isValidFilter": {
+          "valid": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED"
+          }
+        }
+      }
+    },
+    {
+      "id": "complexity.default-44-upstream",
+      "title": "upstream tooComplexFilterTest.yaml: and + 43 children = 44 operators",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity",
+        "upstream-fixture"
+      ],
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED",
+            "message": "Complexity of the filter exceeds the allowed complexity of 42",
+            "node": {
+              "and": [
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                },
+                {
+                  "eq": {
+                    "field": "$.equal",
+                    "value": "EQUAL_VALUE"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "complexity.default-45-mid-parse",
+      "title": "and + 44 children: the 44th child is entered with 43 operators counted and reported as node",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity"
+      ],
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          },
+          {
+            "eq": {
+              "field": "$.equal",
+              "value": "EQUAL_VALUE"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED",
+            "message": "Complexity of the filter exceeds the allowed complexity of 42",
+            "node": {
+              "eq": {
+                "field": "$.equal",
+                "value": "EQUAL_VALUE"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "complexity.max-0",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": 0,
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED",
+            "message": "Complexity of the filter exceeds the allowed complexity of 0",
+            "node": {
+              "eq": {
+                "field": "$.a",
+                "value": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "complexity.max-1-leaf",
+      "tags": [
+        "valid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": 1,
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "complexity.max-1-and",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": 1,
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED",
+            "message": "Complexity of the filter exceeds the allowed complexity of 1",
+            "node": {
+              "and": [
+                {
+                  "eq": {
+                    "field": "$.a",
+                    "value": 1
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "complexity.max-4-nested-ok",
+      "title": "and[or[eq,eq]] counts 4 operators",
+      "tags": [
+        "valid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": 4,
+      "filter": {
+        "and": [
+          {
+            "or": [
+              {
+                "eq": {
+                  "field": "$.a",
+                  "value": 1
+                }
+              },
+              {
+                "eq": {
+                  "field": "$.a",
+                  "value": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "complexity.max-3-nested",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": 3,
+      "filter": {
+        "and": [
+          {
+            "or": [
+              {
+                "eq": {
+                  "field": "$.a",
+                  "value": 1
+                }
+              },
+              {
+                "eq": {
+                  "field": "$.a",
+                  "value": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED",
+            "message": "Complexity of the filter exceeds the allowed complexity of 3",
+            "node": {
+              "and": [
+                {
+                  "or": [
+                    {
+                      "eq": {
+                        "field": "$.a",
+                        "value": 1
+                      }
+                    },
+                    {
+                      "eq": {
+                        "field": "$.a",
+                        "value": 2
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "complexity.checked-before-operator-validity",
+      "title": "Once the limit is exceeded the next child is rejected for complexity before it is parsed",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": 1,
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          },
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          },
+          {
+            "bogus": 1
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED",
+            "message": "Complexity of the filter exceeds the allowed complexity of 1",
+            "node": {
+              "bogus": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "complexity.invalid-child-before-limit",
+      "title": "Errors in children are reported before the final complexity check",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": 1,
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 1
+            }
+          },
+          {
+            "bogus": 1
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "UNKNOWN_OPERATOR",
+            "message": "Operator BOGUS is no valid operator"
+          }
+        }
+      }
+    },
+    {
+      "id": "complexity.negative",
+      "title": "A negative limit rejects every filter at the root",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": -1,
+      "filter": {
+        "bogus": 1
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED",
+            "message": "Complexity of the filter exceeds the allowed complexity of -1",
+            "node": {
+              "bogus": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "complexity.empty-logic-counts",
+      "title": "Empty logic operators count as one operator",
+      "tags": [
+        "valid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": 3,
+      "filter": {
+        "or": [
+          {
+            "and": []
+          },
+          {
+            "and": []
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "complexity.empty-logic-counts-exceeded",
+      "tags": [
+        "invalid",
+        "parse",
+        "complexity"
+      ],
+      "maxComplexity": 2,
+      "filter": {
+        "or": [
+          {
+            "and": []
+          },
+          {
+            "and": []
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": false,
+          "error": {
+            "code": "COMPLEXITY_EXCEEDED",
+            "node": {
+              "or": [
+                {
+                  "and": []
+                },
+                {
+                  "and": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
