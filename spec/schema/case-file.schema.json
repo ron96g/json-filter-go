@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ron96g/json-filter-go/spec/schema/case-file.schema.json",
+  "title": "JSON-Filter conformance case file",
+  "type": "object",
+  "required": ["cases"],
+  "additionalProperties": false,
+  "properties": {
+    "description": {"type": "string"},
+    "cases": {"type": "array", "items": {"$ref": "#/$defs/case"}}
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(\\.[A-Za-z0-9-]+)+$"},
+        "title": {"type": "string"},
+        "notes": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "filter": true,
+        "filterText": {"type": "string"},
+        "format": {"enum": ["json", "yaml"]},
+        "construct": true,
+        "maxComplexity": {"type": "integer"},
+        "expect": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "build": {"type": "object"},
+            "serialize": {"type": "object"},
+            "validate": {"type": "object"},
+            "isValidFilter": {"type": "object"}
+          }
+        },
+        "payloads": {"type": "array", "items": {"$ref": "#/$defs/payload"}},
+        "deviations": {"type": "array", "items": {"$ref": "#/$defs/deviation"}}
+      },
+      "oneOf": [
+        {"required": ["filter"], "not": {"anyOf": [{"required": ["filterText"]}, {"required": ["construct"]}, {"required": ["format"]}]}},
+        {"required": ["filterText"], "not": {"anyOf": [{"required": ["filter"]}, {"required": ["construct"]}]}},
+        {"required": ["construct"], "not": {"anyOf": [{"required": ["filter"]}, {"required": ["filterText"]}, {"required": ["format"]}]}}
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "title": {"type": "string"},
+        "notes": {"type": "string"},
+        "payload": true,
+        "payloadText": {"type": "string"},
+        "expect": {"type": "object"},
+        "deviations": {"type": "array", "items": {"$ref": "#/$defs/deviation"}}
+      },
+      "oneOf": [
+        {"required": ["payload"], "not": {"required": ["payloadText"]}},
+        {"required": ["payloadText"], "not": {"required": ["payload"]}}
+      ]
+    },
+    "deviation": {
+      "type": "object",
+      "required": ["impl", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "impl": {"type": "string"},
+        "sections": {"type": "array", "items": {"enum": ["build", "serialize", "validate", "evaluate", "isValidFilter"]}},
+        "expect": {"type": "object"},
+        "reason": {"type": "string", "minLength": 1},
+        "doc": {"type": "string"}
+      }
+    }
+  }
+}

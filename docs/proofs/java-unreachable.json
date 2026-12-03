@@ -1,0 +1,41 @@
+{
+  "description": "Instructions/branches of the reference implementation (telekom/JSON-Filter@ff38a57) that JaCoCo reports as missed after running the conformance suite and the Java binding tests. Each item carries a proof that it cannot be executed. scripts/jacoco_summary.py --unreachable fails if the set of missed items differs from this list in any way.",
+  "items": [
+    {
+      "file": "de/telekom/jsonfilter/serde/OperatorDeserializer.java",
+      "line": 75,
+      "missedInstructions": 0,
+      "missedBranches": 1,
+      "code": "if (opPair != null && opPair.getLeft() != null) ...",
+      "missed": "the branch where opPair != null but opPair.getLeft() == null",
+      "proof": "getLogicOperator returns either null (LogicOperatorEnum.valueOf threw IllegalArgumentException) or Pair.of(LogicOperator.instantiate(opAbbr, opList), n). LogicOperator.instantiate is an exhaustive switch expression over LogicOperatorEnum {AND, OR} whose arms are `new AndOperator(..)` and `new OrOperator(..)`. A class instance creation expression never evaluates to null (JLS 15.9.4) and an exhaustive enum switch expression without default throws instead of completing normally for an unknown constant (JLS 15.28.2). Hence getLeft() is never null when opPair is non-null."
+    },
+    {
+      "file": "de/telekom/jsonfilter/serde/OperatorDeserializer.java",
+      "line": 114,
+      "missedInstructions": 4,
+      "missedBranches": 1,
+      "code": "assert op != null;",
+      "missed": "the `op == null` branch and its `throw new AssertionError()` (new, dup, invokespecial, athrow)",
+      "proof": "op is the result of ComparisonOperator.instantiate(opAbbr, ...), an exhaustive switch expression over ComparisonOperatorEnum whose eleven arms are all class instance creation expressions (`new EqualsOperator<>(..)` ...), which never evaluate to null (JLS 15.9.4). The other two branches (assertions disabled: conformance suite; assertions enabled and op != null: binding tests run with -ea) are covered."
+    },
+    {
+      "file": "de/telekom/jsonfilter/operator/EvaluationResult.java",
+      "line": 106,
+      "missedBranches": 1,
+      "missedInstructions": 0,
+      "code": "switch (logicOperator.getOperator()) {",
+      "missed": "the implicit default branch of the switch statement",
+      "proof": "LogicOperatorEnum declares exactly two constants, AND and OR, and both have a case label. javac compiles the statement into a tableswitch over the synthetic $SwitchMap whose default target is only taken for an ordinal without a case label; every ordinal of the enum compiled into the artifact has one. A null operator would raise a NullPointerException at getOperator().ordinal() instead of reaching the default."
+    },
+    {
+      "file": "de/telekom/jsonfilter/operator/EvaluationResult.java",
+      "line": 120,
+      "missedInstructions": 2,
+      "missedBranches": 0,
+      "code": "return null;",
+      "missed": "the statement after the switch",
+      "proof": "Only reachable through the default branch of the switch on line 106 (both case arms end with return in both if/else paths), which is unreachable by the proof above."
+    }
+  ]
+}

@@ -1,0 +1,1301 @@
+{
+  "description": "Evaluation of rx: java.util.regex.Pattern.matches(value, actual) (full match, Java regex dialect).",
+  "cases": [
+    {
+      "id": "rx.full-match",
+      "title": "rx requires the regex to match the entire value",
+      "tags": [
+        "evaluate",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "b"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "whole",
+          "payload": {
+            "s": "b"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "substring",
+          "title": "the whole value must match",
+          "payload": {
+            "s": "abc"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "empty",
+          "payload": {
+            "s": ""
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.wildcard",
+      "tags": [
+        "evaluate",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": ".*b.*"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "substring",
+          "payload": {
+            "s": "abc"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "no",
+          "payload": {
+            "s": "xyz"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.anchors",
+      "tags": [
+        "evaluate",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "^a$"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "plain",
+          "payload": {
+            "s": "a"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "trailing-newline",
+          "payload": {
+            "s": "a\n"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.case-insensitive-flag",
+      "tags": [
+        "evaluate",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "(?i)abc"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "upper",
+          "payload": {
+            "s": "ABC"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.case-insensitive-ascii-only",
+      "tags": [
+        "evaluate",
+        "regex",
+        "quirk",
+        "unicode"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "(?i)ä"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "upper-umlaut",
+          "title": "without UNICODE_CASE, (?i) only folds ASCII",
+          "payload": {
+            "s": "Ä"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.unicode-case",
+      "tags": [
+        "evaluate",
+        "regex",
+        "unicode"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "(?iu)ä"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "upper-umlaut",
+          "payload": {
+            "s": "Ä"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.dot-line-terminators",
+      "tags": [
+        "evaluate",
+        "regex",
+        "unicode"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "a.b"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "lf",
+          "payload": {
+            "s": "a\nb"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "cr",
+          "payload": {
+            "s": "a\rb"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "nel",
+          "payload": {
+            "s": "ab"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "ls",
+          "payload": {
+            "s": "a b"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "ps",
+          "payload": {
+            "s": "a b"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "tab",
+          "payload": {
+            "s": "a\tb"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "astral",
+          "title": "dot matches a whole code point",
+          "payload": {
+            "s": "a😀b"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.dotall",
+      "tags": [
+        "evaluate",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "(?s)a.b"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "lf",
+          "payload": {
+            "s": "a\nb"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.digit-ascii",
+      "tags": [
+        "evaluate",
+        "regex",
+        "unicode"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "\\d+"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "ascii",
+          "payload": {
+            "s": "0123"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "arabic-indic",
+          "title": "\\d is ASCII only",
+          "payload": {
+            "s": "١"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.word-ascii",
+      "tags": [
+        "evaluate",
+        "regex",
+        "unicode"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "\\w+"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "ascii",
+          "payload": {
+            "s": "a_1"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "umlaut",
+          "title": "\\w is ASCII only",
+          "payload": {
+            "s": "ä"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.unicode-property",
+      "tags": [
+        "evaluate",
+        "regex",
+        "unicode"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "\\p{L}+"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "umlaut",
+          "payload": {
+            "s": "äö"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "digit",
+          "payload": {
+            "s": "1"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.posix-class",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "\\p{Alpha}+"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "ascii",
+          "payload": {
+            "s": "abc"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "umlaut",
+          "payload": {
+            "s": "ä"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.java-class",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "\\p{javaLowerCase}+"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "lower",
+          "payload": {
+            "s": "abcä"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "upper",
+          "payload": {
+            "s": "A"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.horizontal-whitespace",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "a\\hb"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "space",
+          "payload": {
+            "s": "a b"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "nbsp",
+          "payload": {
+            "s": "a b"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "lf",
+          "payload": {
+            "s": "a\nb"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.backreference",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "(a+)b\\1"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "same",
+          "payload": {
+            "s": "aabaa"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "different",
+          "payload": {
+            "s": "aaba"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.lookahead",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "a(?=b)b"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "yes",
+          "payload": {
+            "s": "ab"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.lookbehind",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": ".*(?<!x)y"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "yes",
+          "payload": {
+            "s": "ay"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "no",
+          "payload": {
+            "s": "xy"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.possessive",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "a*+a"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "never",
+          "title": "possessive quantifiers do not backtrack",
+          "payload": {
+            "s": "aaa"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.atomic-group",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "(?>a+)a"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "never",
+          "payload": {
+            "s": "aaa"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.quote",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "\\Qa.b\\E"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "literal",
+          "payload": {
+            "s": "a.b"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "dot",
+          "payload": {
+            "s": "axb"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.named-group",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "(?<x>a)\\k<x>"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "yes",
+          "payload": {
+            "s": "aa"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.alternation",
+      "tags": [
+        "evaluate",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "foo|bar"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "foo",
+          "payload": {
+            "s": "foo"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "foobar",
+          "payload": {
+            "s": "foobar"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.bounded-repetition",
+      "tags": [
+        "evaluate",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "a{2,3}"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "two",
+          "payload": {
+            "s": "aa"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "four",
+          "payload": {
+            "s": "aaaa"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.character-class-intersection",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "[a-z&&[^aeiou]]+"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "consonants",
+          "payload": {
+            "s": "bcd"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "vowel",
+          "payload": {
+            "s": "bad"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": "Actual value did not match regex.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.escaped-unicode",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "\\u00e4\\x41\\t"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "yes",
+          "payload": {
+            "s": "äA\t"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.comments-flag",
+      "tags": [
+        "evaluate",
+        "regex",
+        "java-regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.s",
+          "value": "(?x) a b # comment"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "yes",
+          "payload": {
+            "s": "ab"
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rx.non-string-actual",
+      "tags": [
+        "evaluate",
+        "regex"
+      ],
+      "filter": {
+        "rx": {
+          "field": "$.v",
+          "value": ".*"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "int",
+          "payload": {
+            "v": 1
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "bool",
+          "payload": {
+            "v": true
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "double",
+          "payload": {
+            "v": 1.5
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "missing",
+          "payload": {},
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "multiple",
+          "payload": {
+            "v": [
+              "a",
+              "b"
+            ]
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.v\" did not return a single value. Expected 1 value, got 2."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "single-element-array",
+          "payload": {
+            "v": [
+              "a"
+            ]
+          },
+          "expect": {
+            "operatorName": "regex",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "description": "Numeric typing: filter values (Jackson) vs payload values (json-smart).",
+  "cases": [
+    {
+      "id": "numbers.int-boundaries",
+      "tags": [
+        "evaluate",
+        "numbers"
+      ],
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 2147483647
+            }
+          },
+          {
+            "eq": {
+              "field": "$.b",
+              "value": 2147483648
+            }
+          },
+          {
+            "eq": {
+              "field": "$.c",
+              "value": -2147483648
+            }
+          },
+          {
+            "eq": {
+              "field": "$.d",
+              "value": 9223372036854775807
+            }
+          },
+          {
+            "eq": {
+              "field": "$.e",
+              "value": 9223372036854775808
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "same-literals",
+          "payload": {
+            "a": 2147483647,
+            "b": 2147483648,
+            "c": -2147483648,
+            "d": 9223372036854775807,
+            "e": 9223372036854775808
+          },
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers.decimal-literals",
+      "tags": [
+        "evaluate",
+        "numbers"
+      ],
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": 0.1
+            }
+          },
+          {
+            "eq": {
+              "field": "$.b",
+              "value": 1E+2
+            }
+          },
+          {
+            "eq": {
+              "field": "$.c",
+              "value": -0.0
+            }
+          },
+          {
+            "eq": {
+              "field": "$.d",
+              "value": 1.0000000000000001
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "same-literals",
+          "payload": {
+            "a": 0.1,
+            "b": 1E+2,
+            "c": -0.0,
+            "d": 1.0000000000000001
+          },
+          "expect": {
+            "match": true
+          }
+        },
+        {
+          "name": "other-spelling",
+          "title": "equal doubles match regardless of spelling",
+          "payload": {
+            "a": 0.1,
+            "b": 100.0,
+            "c": -0.0,
+            "d": 1.0
+          },
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers.negative-zero-equality",
+      "tags": [
+        "evaluate",
+        "numbers",
+        "quirk"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 0.0
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "negative-zero",
+          "title": "Double.equals distinguishes -0.0 and 0.0",
+          "payload": {
+            "a": -0.0
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers.high-precision",
+      "tags": [
+        "evaluate",
+        "numbers",
+        "quirk"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 3.141592653589793
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "long-literal",
+          "title": "decimal literals longer than 18 characters become BigDecimal and never equal a double",
+          "payload": {
+            "a": 3.14159265358979323846264338327950288
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers.decimal-literal-length",
+      "tags": [
+        "evaluate",
+        "numbers",
+        "quirk"
+      ],
+      "filter": {
+        "gt": {
+          "field": "$.a",
+          "value": 0.5
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "18-chars",
+          "title": "up to 18 characters: double",
+          "payloadText": "{\"a\": 1.2345678901234567}",
+          "expect": {
+            "operatorName": "greater than",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "19-chars",
+          "title": "more than 18 characters: BigDecimal",
+          "payloadText": "{\"a\": 1.23456789012345678}",
+          "expect": {
+            "operatorName": "greater than",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "negative-18-chars",
+          "payloadText": "{\"a\": -1.234567890123456}",
+          "expect": {
+            "operatorName": "greater than",
+            "match": false,
+            "causeDescription": "Actual value was not greater than expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "negative-19-chars",
+          "title": "the sign counts",
+          "payloadText": "{\"a\": -1.2345678901234567}",
+          "expect": {
+            "operatorName": "greater than",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "exponent-19-chars",
+          "title": "the exponent counts",
+          "payloadText": "{\"a\": 1.234567890123456e2}",
+          "expect": {
+            "operatorName": "greater than",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "trailing-zeros",
+          "payloadText": "{\"a\": 1.000000000000000000}",
+          "expect": {
+            "operatorName": "greater than",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers.long-min",
+      "tags": [
+        "evaluate",
+        "numbers"
+      ],
+      "filter": {
+        "and": [
+          {
+            "eq": {
+              "field": "$.a",
+              "value": -9223372036854775808
+            }
+          },
+          {
+            "eq": {
+              "field": "$.b",
+              "value": -9223372036854775809
+            }
+          },
+          {
+            "lt": {
+              "field": "$.c",
+              "value": -2147483649
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "same-literals",
+          "payload": {
+            "a": -9223372036854775808,
+            "b": -9223372036854775809,
+            "c": -9223372036854775808
+          },
+          "expect": {
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers.negative-zero-int",
+      "tags": [
+        "evaluate",
+        "numbers"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 0
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "minus-zero",
+          "title": "-0 without fraction is the integer 0",
+          "payloadText": "{\"a\": -0}",
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers.exponent-int",
+      "tags": [
+        "evaluate",
+        "numbers"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 100
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "exponent-is-double",
+          "payload": {
+            "a": 1E+2
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers.huge",
+      "tags": [
+        "evaluate",
+        "numbers"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 1E+400
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "infinity",
+          "payload": {
+            "a": 1E+400
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers.big-integer-order",
+      "tags": [
+        "evaluate",
+        "numbers"
+      ],
+      "filter": {
+        "gt": {
+          "field": "$.a",
+          "value": 9223372036854775808
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "bigger",
+          "payload": {
+            "a": 99999999999999999999
+          },
+          "expect": {
+            "operatorName": "greater than",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    }
+  ]
+}

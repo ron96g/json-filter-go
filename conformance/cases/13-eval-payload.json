@@ -1,0 +1,268 @@
+{
+  "description": "Payload documents: invalid, non-object and non-standard JSON.",
+  "cases": [
+    {
+      "id": "payload.invalid",
+      "tags": [
+        "evaluate",
+        "payload"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "truncated",
+          "payloadText": "{\"a\": 1",
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "INVALID_PAYLOAD"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "empty",
+          "payloadText": "",
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "INVALID_PAYLOAD"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "whitespace",
+          "title": "json-smart reads blank input as a string",
+          "payloadText": "   ",
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "garbage",
+          "payloadText": "}{",
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "INVALID_PAYLOAD"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "payload.scalars",
+      "tags": [
+        "evaluate",
+        "payload"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "null-document",
+          "title": "Jayway rejects a null document",
+          "payloadText": "null",
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "INVALID_PAYLOAD"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "string-document",
+          "payloadText": "\"x\"",
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "array-document",
+          "payloadText": "[1]",
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "payload.lenient",
+      "tags": [
+        "evaluate",
+        "payload",
+        "implementation-defined"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "single-quotes",
+          "payloadText": "{'a': 1}",
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "unquoted-keys",
+          "payloadText": "{a: 1}",
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "trailing-comma",
+          "payloadText": "{\"a\": 1,}",
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "trailing-garbage",
+          "payloadText": "{\"a\": 1} x",
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "duplicate-keys-last-wins",
+          "payloadText": "{\"a\": 0, \"a\": 1}",
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "leading-zero",
+          "payloadText": "{\"a\": 01}",
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "payload.whitespace-and-unicode",
+      "tags": [
+        "evaluate",
+        "payload",
+        "unicode"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.k",
+          "value": "ä😀"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "escaped",
+          "payloadText": "{\"k\": \"\\u00e4\\ud83d\\ude00\"}",
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "raw",
+          "payloadText": "\n {\"k\" :\t\"ä😀\"} \n",
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    }
+  ]
+}

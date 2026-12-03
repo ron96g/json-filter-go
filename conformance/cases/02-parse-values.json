@@ -1,0 +1,189 @@
+{
+  "description": "Comparison operator bodies: mandatory field/value, accepted value types and how they are typed.",
+  "cases": [
+    {
+      "id": "values.missing-field",
+      "title": "upstream missingFieldTest.yaml",
+      "tags": ["invalid", "parse", "upstream-fixture", "yaml"],
+      "format": "yaml",
+      "filterText": "and:\n  - ct:\n      value: \"CONTAINS_VALUE\"",
+      "expect": {
+        "build": {"ok": false, "error": {"code": "MISSING_FIELD", "message": "Mandatory field \"field\" not set", "node": {"ct": {"value": "CONTAINS_VALUE"}}}},
+        "isValidFilter": {"valid": false, "error": {"code": "MISSING_FIELD", "message": "Mandatory field \"field\" not set", "node": {"ct": {"value": "CONTAINS_VALUE"}}}}
+      }
+    },
+    {
+      "id": "values.missing-value",
+      "title": "upstream missingValueTest.yaml",
+      "tags": ["invalid", "parse", "upstream-fixture", "yaml"],
+      "format": "yaml",
+      "filterText": "and:\n  - ct:\n      field: \"$.foo\"",
+      "expect": {"build": {"ok": false, "error": {"code": "MISSING_VALUE", "message": "Mandatory field \"value\" not set", "node": {"ct": {"field": "$.foo"}}}}}
+    },
+    {
+      "id": "values.missing-both",
+      "title": "field is checked before value",
+      "tags": ["invalid", "parse"],
+      "filter": {"eq": {}},
+      "expect": {"build": {"ok": false, "error": {"code": "MISSING_FIELD", "node": {"eq": {}}}}}
+    },
+    {
+      "id": "values.body-is-string",
+      "tags": ["invalid", "parse"],
+      "filter": {"eq": "$.a"},
+      "expect": {"build": {"ok": false, "error": {"code": "MISSING_FIELD", "node": {"eq": "$.a"}}}}
+    },
+    {
+      "id": "values.body-is-null",
+      "tags": ["invalid", "parse"],
+      "filter": {"eq": null},
+      "expect": {"build": {"ok": false, "error": {"code": "MISSING_FIELD", "node": {"eq": null}}}}
+    },
+    {
+      "id": "values.body-is-array",
+      "tags": ["invalid", "parse"],
+      "filter": {"eq": ["$.a", 1]},
+      "expect": {"build": {"ok": false, "error": {"code": "MISSING_FIELD"}}}
+    },
+    {
+      "id": "values.field-is-number",
+      "title": "A non-string field is treated as a missing path and fails path validation",
+      "tags": ["invalid", "parse", "quirk"],
+      "filter": {"eq": {"field": 1, "value": 1}},
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_PATH", "message": "Operator of type equal was created, but is not valid", "operator": "equal", "node": {"field": 1, "value": 1}}}}
+    },
+    {
+      "id": "values.field-is-null",
+      "tags": ["invalid", "parse", "quirk"],
+      "filter": {"ne": {"field": null, "value": 1}},
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_PATH", "operator": "not equal"}}}
+    },
+    {
+      "id": "values.extra-keys-ignored",
+      "title": "Unknown keys inside a comparison body are ignored",
+      "tags": ["valid", "parse", "quirk"],
+      "filter": {"eq": {"field": "$.a", "value": 1, "comment": "ignored", "field2": "$.b"}},
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"eq": {"field": "$.a", "value": 1}}}}
+    },
+    {
+      "id": "values.null-value",
+      "tags": ["invalid", "parse"],
+      "filter": {"eq": {"field": "$.a", "value": null}},
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_VALUE_TYPE", "message": "Cannot use value of type NULL", "node": null}}}
+    },
+    {
+      "id": "values.object-value",
+      "tags": ["invalid", "parse"],
+      "filter": {"eq": {"field": "$.a", "value": {"b": 1}}},
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_VALUE_TYPE", "message": "Cannot use value of type OBJECT", "node": {"b": 1}}}}
+    },
+    {
+      "id": "values.binary-value",
+      "title": "upstream invalidTypeTest.yaml: YAML binary scalars are not supported",
+      "tags": ["invalid", "parse", "upstream-fixture", "yaml"],
+      "format": "yaml",
+      "filterText": "and:\n  - ct:\n      field: \"$.foo\"\n      value: !!binary \"\\\n        R0lGODlhDAAMAIQAAP//9/X17unp5WZmZgAAAOfn515eXvPz7Y6OjuDg4J+fn5\\\n        OTk6enp56enmlpaWNjY6Ojo4SEhP/++f/++f/++f/++f/++f/++f/++f/++f/+\\\n        +f/++f/++f/++f/++f/++SH+Dk1hZGUgd2l0aCBHSU1QACwAAAAADAAMAAAFLC\\\n        AgjoEwnuNAFOhpEMTRiggcz4BNJHrv/zCFcLiwMWYNG84BwwEeECcgggoBADs=\"",
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_VALUE_TYPE", "message": "Cannot use value of type BINARY", "node": "R0lGODlhDAAMAIQAAP//9/X17unp5WZmZgAAAOfn515eXvPz7Y6OjuDg4J+fn5OTk6enp56enmlpaWNjY6Ojo4SEhP/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++SH+Dk1hZGUgd2l0aCBHSU1QACwAAAAADAAMAAAFLCAgjoEwnuNAFOhpEMTRiggcz4BNJHrv/zCFcLiwMWYNG84BwwEeECcgggoBADs="}}}
+    },
+    {
+      "id": "values.binary-in-array",
+      "title": "upstream invalidTypeInArrayTest.yaml",
+      "tags": ["invalid", "parse", "upstream-fixture", "yaml"],
+      "format": "yaml",
+      "filterText": "and:\n  - in:\n      field: \"$.foo\"\n      value:\n        - \"foo\"\n        - \"bar\"\n        - !!binary \"R0lGODlhDAAMAIQAAP//9/X17unp5WZmZgAAAOfn515eXvPz7Y6OjuDg4J+fn5OTk6enp56enmlpaWNjY6Ojo4SEhP/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++SH+Dk1hZGUgd2l0aCBHSU1QACwAAAAADAAMAAAFLCAgjoEwnuNAFOhpEMTRiggcz4BNJHrv/zCFcLiwMWYNG84BwwEeECcgggoBADs=\"",
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_ARRAY_ITEM", "message": "Invalid type in array", "node": ["foo", "bar", "R0lGODlhDAAMAIQAAP//9/X17unp5WZmZgAAAOfn515eXvPz7Y6OjuDg4J+fn5OTk6enp56enmlpaWNjY6Ojo4SEhP/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++f/++SH+Dk1hZGUgd2l0aCBHSU1QACwAAAAADAAMAAAFLCAgjoEwnuNAFOhpEMTRiggcz4BNJHrv/zCFcLiwMWYNG84BwwEeECcgggoBADs="]}}}
+    },
+    {
+      "id": "values.null-in-array",
+      "tags": ["invalid", "parse"],
+      "filter": {"in": {"field": "$.a", "value": ["x", null]}},
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_ARRAY_ITEM", "message": "Invalid type in array", "node": ["x", null]}}}
+    },
+    {
+      "id": "values.object-in-array",
+      "tags": ["invalid", "parse"],
+      "filter": {"in": {"field": "$.a", "value": [{"x": 1}]}},
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_ARRAY_ITEM", "node": [{"x": 1}]}}}
+    },
+    {
+      "id": "values.nested-array",
+      "title": "Arrays may be nested; inner invalid items invalidate the outer array",
+      "tags": ["invalid", "parse"],
+      "filter": {"in": {"field": "$.a", "value": [["x", null]]}},
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_ARRAY_ITEM", "node": [["x", null]]}}}
+    },
+    {
+      "id": "values.nested-array-valid",
+      "tags": ["valid", "parse"],
+      "filter": {"in": {"field": "$.a", "value": [["x"], [], "y"]}},
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"in": {"field": "$.a", "value": [["x"], [], "y"]}}}}
+    },
+    {
+      "id": "values.upstream-validTypeTest",
+      "title": "upstream validTypeTest.yaml",
+      "tags": ["valid", "parse", "upstream-fixture", "yaml"],
+      "format": "yaml",
+      "filterText": "and:\n  - eq:\n      field: \"$.string\"\n      value: \"foo\"\n  - eq:\n      field: \"$.number\"\n      value: 200\n  - eq:\n      field: \"$.boolean\"\n      value: true\n  - eq:\n      field: \"$.array\"\n      value:\n        - \"foo\"\n        - 200\n        - true",
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"and": [
+        {"eq": {"field": "$.string", "value": "foo"}},
+        {"eq": {"field": "$.number", "value": 200}},
+        {"eq": {"field": "$.boolean", "value": true}},
+        {"eq": {"field": "$.array", "value": ["foo", 200, true]}}
+      ]}}}
+    },
+    {
+      "id": "values.json-number-kinds",
+      "title": "Number typing of filter values parsed from JSON (int32, int64, big integer, double)",
+      "tags": ["valid", "parse", "numbers"],
+      "filterText": "{\"in\": {\"field\": \"$.a\", \"value\": [0, -1, 2147483647, 2147483648, -2147483649, 9223372036854775807, 9223372036854775808, 1.5, 1.0, -0.0, 1e2, 1E-7, 12345678901234567890.5, 1.7976931348623157e309]}}",
+      "format": "json",
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"in": {"field": "$.a", "value": [0, -1, 2147483647, 2147483648, -2147483649, 9223372036854775807, 9223372036854775808, 1.5, 1.0, -0.0, 100.0, 1.0E-7, 1.2345678901234567E19, "Infinity"]}}}}
+    },
+    {
+      "id": "values.yaml-scalar-kinds",
+      "title": "YAML plain scalar typing",
+      "tags": ["valid", "parse", "numbers", "yaml"],
+      "format": "yaml",
+      "filterText": "in:\n  field: $.a\n  value: [1, 1.5, true, false, 'true', yes, no, on, off, ~x, 0x1F, 0o17, 017, 1_000, 1e3, \"1\", 2147483648, 2023-01-01]",
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"in": {"field": "$.a", "value": [1, 1.5, true, false, "true", true, false, true, false, "~x", 31, "0o17", 15, 1000, 1000.0, "1", 2147483648, "2023-01-01"]}}}}
+    },
+    {
+      "id": "values.yaml-special-float-inf",
+      "title": "YAML .inf is rejected by the YAML parser",
+      "tags": ["invalid", "parse", "numbers", "yaml"],
+      "format": "yaml",
+      "filterText": "eq:\n  field: $.a\n  value: .inf",
+      "expect": {"build": {"ok": false, "error": {"code": "SYNTAX_ERROR"}}}
+    },
+    {
+      "id": "values.yaml-special-float-nan",
+      "tags": ["invalid", "parse", "numbers", "yaml"],
+      "format": "yaml",
+      "filterText": "eq:\n  field: $.a\n  value: .NaN",
+      "expect": {"build": {"ok": false, "error": {"code": "SYNTAX_ERROR"}}}
+    },
+    {
+      "id": "values.yaml-null-value",
+      "tags": ["invalid", "parse", "yaml"],
+      "format": "yaml",
+      "filterText": "eq:\n  field: $.a\n  value: ~",
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_VALUE_TYPE", "message": "Cannot use value of type NULL"}}}
+    },
+    {
+      "id": "values.yaml-empty-value",
+      "tags": ["invalid", "parse", "yaml"],
+      "format": "yaml",
+      "filterText": "eq:\n  field: $.a\n  value:",
+      "expect": {"build": {"ok": false, "error": {"code": "INVALID_VALUE_TYPE", "message": "Cannot use value of type NULL"}}}
+    },
+    {
+      "id": "values.unicode-string",
+      "tags": ["valid", "parse", "unicode"],
+      "filter": {"eq": {"field": "$['\u00fc\u00f1\u00ee']", "value": "\ud83d\ude00 \u2028 \u0000 \"q\""}},
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"eq": {"field": "$['\u00fc\u00f1\u00ee']", "value": "\ud83d\ude00 \u2028 \u0000 \"q\""}}}},
+      "payloads": [
+        {"name": "match", "payload": {"\u00fc\u00f1\u00ee": "\ud83d\ude00 \u2028 \u0000 \"q\""}, "expect": {"match": true}}
+      ]
+    }
+  ]
+}

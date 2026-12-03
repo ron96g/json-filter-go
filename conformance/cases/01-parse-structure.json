@@ -1,0 +1,292 @@
+{
+  "description": "Structure of filter documents: operator keys, nesting, first-key semantics, malformed documents.",
+  "cases": [
+    {
+      "id": "structure.comparison-root",
+      "title": "A single comparison operator is a valid root",
+      "tags": ["valid", "parse"],
+      "filter": {"eq": {"field": "$.a", "value": "x"}},
+      "expect": {
+        "build": {"ok": true},
+        "serialize": {"ok": true, "value": {"eq": {"field": "$.a", "value": "x"}}},
+        "validate": {"valid": true},
+        "isValidFilter": {"valid": true}
+      }
+    },
+    {
+      "id": "structure.all-operators",
+      "title": "Every operator name is accepted (upstream serdeTest.yaml)",
+      "tags": ["valid", "parse", "upstream-fixture"],
+      "format": "yaml",
+      "filterText": "---\nand:\n- ct:\n    field: \"$.contains\"\n    value: \"CONTAINS_VALUE\"\n- eq:\n    field: \"$.equal\"\n    value: \"EQUAL_VALUE\"\n- ge:\n    field: \"$.greater-equal\"\n    value: \"GREATER_EQUAL_VALUE\"\n- gt:\n    field: \"$.greater\"\n    value: \"GREATER_VALUE\"\n- in:\n    field: \"$.in\"\n    value:\n    - \"IN_VALUE_0\"\n    - \"IN_VALUE_1\"\n    - \"IN_VALUE_2\"\n- le:\n    field: \"$.less-equal\"\n    value: \"LESS_EQUAL_VALUE\"\n- lt:\n    field: \"$.less\"\n    value: \"LESS_VALUE\"\n- ne:\n    field: \"$.not-equal\"\n    value: \"NOT_EQUAL_VALUE\"\n- rx:\n    field: \"$.regex\"\n    value: \"REGEX_VALUE\"\n- nct:\n    field: \"$.nct\"\n    value: \"NOT_CONTAINS_VALUE\"\n- nin:\n    field: \"$.nin\"\n    value:\n    - \"NIN_VALUE_0\"\n    - \"NIN_VALUE_1\"\n    - \"NIN_VALUE_2\"\n",
+      "expect": {
+        "build": {"ok": true},
+        "serialize": {"ok": true, "value": {"and": [
+          {"ct": {"field": "$.contains", "value": "CONTAINS_VALUE"}},
+          {"eq": {"field": "$.equal", "value": "EQUAL_VALUE"}},
+          {"ge": {"field": "$.greater-equal", "value": "GREATER_EQUAL_VALUE"}},
+          {"gt": {"field": "$.greater", "value": "GREATER_VALUE"}},
+          {"in": {"field": "$.in", "value": ["IN_VALUE_0", "IN_VALUE_1", "IN_VALUE_2"]}},
+          {"le": {"field": "$.less-equal", "value": "LESS_EQUAL_VALUE"}},
+          {"lt": {"field": "$.less", "value": "LESS_VALUE"}},
+          {"ne": {"field": "$.not-equal", "value": "NOT_EQUAL_VALUE"}},
+          {"rx": {"field": "$.regex", "value": "REGEX_VALUE"}},
+          {"nct": {"field": "$.nct", "value": "NOT_CONTAINS_VALUE"}},
+          {"nin": {"field": "$.nin", "value": ["NIN_VALUE_0", "NIN_VALUE_1", "NIN_VALUE_2"]}}
+        ]}},
+        "validate": {"valid": true},
+        "isValidFilter": {"valid": true}
+      },
+      "payloads": [
+        {
+          "name": "upstream-validPayload",
+          "title": "upstream validPayload.json matches every operator",
+          "payload": {"contains": ["foo", "bar", "CONTAINS_VALUE"], "equal": "EQUAL_VALUE", "greater-equal": "GREATER_EQUAL_VALUE", "greater": "Z", "in": "IN_VALUE_0", "less-equal": "LESS_EQUAL_VALUE", "less": "A", "not-equal": "EQUAL_VALUE", "regex": "REGEX_VALUE", "nct": "NOT_CONTAIN_VALUE", "nin": "IN_VALUE_0"},
+          "expect": {"operatorName": "and", "match": true, "causeDescription": "", "childOperators": []}
+        }
+      ]
+    },
+    {
+      "id": "structure.operator-names-case-insensitive",
+      "title": "Operator names are upper-cased before lookup; serialization writes lower case",
+      "tags": ["valid", "parse", "quirk"],
+      "filter": {"AnD": [{"EQ": {"field": "$.a", "value": 1}}, {"Nct": {"field": "$.b", "value": 2}}, {"oR": [{"nIn": {"field": "$.c", "value": [3]}}]}]},
+      "expect": {
+        "build": {"ok": true},
+        "serialize": {"ok": true, "value": {"and": [{"eq": {"field": "$.a", "value": 1}}, {"nct": {"field": "$.b", "value": 2}}, {"or": [{"nin": {"field": "$.c", "value": [3]}}]}]}}
+      }
+    },
+    {
+      "id": "structure.operator-name-dotless-i",
+      "title": "Unicode upper-casing: dotless i (U+0131) upper-cases to I, so \"\u0131n\" is the in operator",
+      "tags": ["valid", "parse", "quirk", "unicode"],
+      "filter": {"\u0131n": {"field": "$.a", "value": ["x"]}},
+      "expect": {
+        "build": {"ok": true},
+        "serialize": {"ok": true, "value": {"in": {"field": "$.a", "value": ["x"]}}}
+      }
+    },
+    {
+      "id": "structure.unknown-operator",
+      "tags": ["invalid", "parse"],
+      "filter": {"noop": [{"ct": {"field": "$.foo", "value": "BAR"}}]},
+      "expect": {
+        "build": {"ok": false, "error": {"code": "UNKNOWN_OPERATOR", "message": "Operator NOOP is no valid operator", "node": {"noop": [{"ct": {"field": "$.foo", "value": "BAR"}}]}}},
+        "isValidFilter": {"valid": false, "error": {"code": "UNKNOWN_OPERATOR"}}
+      }
+    },
+    {
+      "id": "structure.unknown-operator-upstream-fixture",
+      "title": "upstream invalidOperatorTest.yaml",
+      "tags": ["invalid", "parse", "upstream-fixture"],
+      "format": "yaml",
+      "filterText": "noop:\n  - ct:\n      field: \"$.foo\"\n      value: \"BAR\"",
+      "expect": {"build": {"ok": false, "error": {"code": "UNKNOWN_OPERATOR", "message": "Operator NOOP is no valid operator"}}}
+    },
+    {
+      "id": "structure.unknown-operator-nested",
+      "title": "An unknown operator deep in the tree reports the offending node",
+      "tags": ["invalid", "parse"],
+      "filter": {"and": [{"eq": {"field": "$.a", "value": 1}}, {"or": [{"exists": {"field": "$.b", "value": true}}]}]},
+      "expect": {"build": {"ok": false, "error": {"code": "UNKNOWN_OPERATOR", "message": "Operator EXISTS is no valid operator", "node": {"exists": {"field": "$.b", "value": true}}}}}
+    },
+    {
+      "id": "structure.enum-name-is-not-operator",
+      "title": "Only the operator abbreviations are accepted, not their descriptive values",
+      "tags": ["invalid", "parse"],
+      "filter": {"equal": {"field": "$.a", "value": 1}},
+      "expect": {"build": {"ok": false, "error": {"code": "UNKNOWN_OPERATOR", "message": "Operator EQUAL is no valid operator"}}}
+    },
+    {
+      "id": "structure.first-key-wins",
+      "title": "Only the first key of an operator object is considered; further keys are ignored",
+      "tags": ["valid", "parse", "quirk"],
+      "filter": {"eq": {"field": "$.a", "value": 1}, "foo": "ignored", "ne": {"field": "$.b", "value": 2}},
+      "expect": {
+        "build": {"ok": true},
+        "serialize": {"ok": true, "value": {"eq": {"field": "$.a", "value": 1}}}
+      },
+      "payloads": [
+        {"name": "match", "payload": {"a": 1}, "expect": {"match": true}}
+      ]
+    },
+    {
+      "id": "structure.first-key-unknown",
+      "title": "If the first key is not an operator the document is rejected even if a later key is valid",
+      "tags": ["invalid", "parse", "quirk"],
+      "filter": {"foo": "bar", "eq": {"field": "$.a", "value": 1}},
+      "expect": {"build": {"ok": false, "error": {"code": "UNKNOWN_OPERATOR", "message": "Operator FOO is no valid operator", "node": {"foo": "bar", "eq": {"field": "$.a", "value": 1}}}}}
+    },
+    {
+      "id": "structure.empty-object",
+      "tags": ["invalid", "parse"],
+      "filter": {},
+      "expect": {
+        "build": {"ok": false, "error": {"code": "NO_OPERATOR", "message": "Could not find field name", "node": {}}},
+        "isValidFilter": {"valid": false, "error": {"code": "NO_OPERATOR"}}
+      }
+    },
+    {
+      "id": "structure.child-empty-object",
+      "tags": ["invalid", "parse"],
+      "filter": {"or": [{"eq": {"field": "$.a", "value": 1}}, {}]},
+      "expect": {"build": {"ok": false, "error": {"code": "NO_OPERATOR", "message": "Could not find field name", "node": {}}}}
+    },
+    {
+      "id": "structure.child-scalar",
+      "title": "A scalar where an operator object is expected has no field names",
+      "tags": ["invalid", "parse"],
+      "filter": {"and": [1]},
+      "expect": {"build": {"ok": false, "error": {"code": "NO_OPERATOR", "message": "Could not find field name", "node": 1}}}
+    },
+    {
+      "id": "structure.child-array",
+      "tags": ["invalid", "parse"],
+      "filter": {"and": [[{"eq": {"field": "$.a", "value": 1}}]]},
+      "expect": {"build": {"ok": false, "error": {"code": "NO_OPERATOR", "message": "Could not find field name", "node": [{"eq": {"field": "$.a", "value": 1}}]}}}
+    },
+    {
+      "id": "structure.root-array",
+      "tags": ["invalid", "parse"],
+      "filter": [{"eq": {"field": "$.a", "value": 1}}],
+      "expect": {
+        "build": {"ok": false, "error": {"code": "NO_OPERATOR", "message": "Could not find field name"}},
+        "isValidFilter": {"skipped": "input is not an object"}
+      }
+    },
+    {
+      "id": "structure.root-string",
+      "tags": ["invalid", "parse"],
+      "filter": "eq",
+      "expect": {"build": {"ok": false, "error": {"code": "NO_OPERATOR", "message": "Could not find field name", "node": "eq"}}}
+    },
+    {
+      "id": "structure.root-null",
+      "title": "A JSON null document yields no operator at all (no error is raised)",
+      "tags": ["parse", "quirk"],
+      "filter": null,
+      "expect": {"build": {"ok": true, "null": true}}
+    },
+    {
+      "id": "structure.and-empty",
+      "title": "An empty and is valid and always matches",
+      "tags": ["valid", "parse", "evaluate", "quirk"],
+      "filter": {"and": []},
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "empty": true}, "validate": {"valid": true}},
+      "payloads": [
+        {"name": "any", "payload": {"x": 1}, "expect": {"operatorName": "and", "match": true, "causeDescription": "", "operator": "<empty>", "childOperators": []}}
+      ]
+    },
+    {
+      "id": "structure.or-empty",
+      "title": "An empty or is valid and never matches",
+      "tags": ["valid", "parse", "evaluate", "quirk"],
+      "filter": {"or": []},
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "empty": true}},
+      "payloads": [
+        {"name": "any", "payload": {"x": 1}, "expect": {"operatorName": "or", "match": false, "causeDescription": "No child-operator matched.", "operator": null, "childOperators": []}}
+      ]
+    },
+    {
+      "id": "structure.logic-with-object",
+      "title": "A logic operator iterates over the values of an object; the inner comparison body is parsed as operator",
+      "tags": ["invalid", "parse", "quirk"],
+      "filter": {"and": {"eq": {"field": "$.a", "value": 1}}},
+      "expect": {"build": {"ok": false, "error": {"code": "UNKNOWN_OPERATOR", "message": "Operator FIELD is no valid operator", "node": {"field": "$.a", "value": 1}}}}
+    },
+    {
+      "id": "structure.logic-with-object-of-operators",
+      "title": "Object values that are operators are accepted as children",
+      "tags": ["valid", "parse", "quirk"],
+      "filter": {"or": {"first": {"eq": {"field": "$.a", "value": 1}}, "second": {"eq": {"field": "$.a", "value": 2}}}},
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"or": [{"eq": {"field": "$.a", "value": 1}}, {"eq": {"field": "$.a", "value": 2}}]}}},
+      "payloads": [
+        {"name": "second", "payload": {"a": 2}, "expect": {"match": true}}
+      ]
+    },
+    {
+      "id": "structure.logic-with-string",
+      "title": "A logic operator with a scalar value has no children (always-true and)",
+      "tags": ["valid", "parse", "quirk"],
+      "filter": {"and": "eq"},
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "empty": true}},
+      "payloads": [
+        {"name": "any", "payload": {}, "expect": {"match": true}}
+      ]
+    },
+    {
+      "id": "structure.logic-with-null",
+      "tags": ["valid", "parse", "quirk"],
+      "filter": {"or": null},
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "empty": true}},
+      "payloads": [
+        {"name": "any", "payload": {}, "expect": {"match": false, "causeDescription": "No child-operator matched."}}
+      ]
+    },
+    {
+      "id": "structure.nested-empty-logic-serialization",
+      "title": "Empty logic operators are dropped when serializing, which changes the meaning of the filter",
+      "tags": ["parse", "serialize", "quirk"],
+      "filter": {"and": [{"or": []}, {"eq": {"field": "$.a", "value": 1}}]},
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"and": [{"eq": {"field": "$.a", "value": 1}}]}}},
+      "payloads": [
+        {"name": "fails-because-of-empty-or", "payload": {"a": 1}, "expect": {"match": false, "operator": null, "childOperators": [
+          {"operatorName": "or", "match": false, "causeDescription": "No child-operator matched.", "operator": null, "childOperators": []},
+          {"operatorName": "equal", "match": true, "causeDescription": ""}
+        ]}}
+      ]
+    },
+    {
+      "id": "structure.deep-nesting",
+      "tags": ["valid", "parse"],
+      "filter": {"and": [{"or": [{"and": [{"or": [{"eq": {"field": "$.a", "value": 1}}]}]}]}]},
+      "expect": {"build": {"ok": true}, "validate": {"valid": true}},
+      "payloads": [
+        {"name": "match", "payload": {"a": 1}, "expect": {"match": true}},
+        {"name": "no-match", "payload": {"a": 2}, "expect": {"match": false, "childOperators": [{"operatorName": "or", "childOperators": [{"operatorName": "and", "childOperators": [{"operatorName": "or", "childOperators": [{"operatorName": "equal", "match": false}]}]}]}]}}
+      ]
+    },
+    {
+      "id": "structure.json-syntax-error",
+      "tags": ["invalid", "parse"],
+      "filterText": "{\"eq\": {\"field\": \"$.a\", ",
+      "format": "json",
+      "expect": {"build": {"ok": false, "error": {"code": "SYNTAX_ERROR"}}, "isValidFilter": {"skipped": "input is not a JSON/YAML document"}}
+    },
+    {
+      "id": "structure.yaml-syntax-error",
+      "tags": ["invalid", "parse", "yaml"],
+      "filterText": "and:\n  - eq: [\n",
+      "format": "yaml",
+      "expect": {"build": {"ok": false, "error": {"code": "SYNTAX_ERROR"}}}
+    },
+    {
+      "id": "structure.json-trailing-content",
+      "title": "Content after the first JSON document is ignored",
+      "tags": ["parse", "quirk"],
+      "filterText": "{\"eq\": {\"field\": \"$.a\", \"value\": 1}} {\"garbage\"",
+      "format": "json",
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"eq": {"field": "$.a", "value": 1}}}}
+    },
+    {
+      "id": "structure.yaml-flow-style",
+      "title": "YAML flow style (JSON-like) documents",
+      "tags": ["valid", "parse", "yaml"],
+      "filterText": "{or: [{eq: {field: $.a, value: 1}}, {rx: {field: '$.b', value: '^x.*'}}]}",
+      "format": "yaml",
+      "expect": {"build": {"ok": true}, "serialize": {"ok": true, "value": {"or": [{"eq": {"field": "$.a", "value": 1}}, {"rx": {"field": "$.b", "value": "^x.*"}}]}}}
+    },
+    {
+      "id": "structure.upstream-dummyTest",
+      "title": "upstream dummyTest.yaml (filter paths)",
+      "tags": ["valid", "parse", "upstream-fixture", "yaml"],
+      "format": "yaml",
+      "filterText": "and:\n  - in:\n      field: $.originator\n      value:\n        - x\n        - y\n        - z\n  - or:\n      - and:\n          - ct:\n              field: $.members[?(@.firstname)]\n              value: 'Max'\n          - ct:\n              field: $.members[?(@.lastname)]\n              value: 'Mustermann'\n      - and:\n          - ct:\n              field: $.members[?(@.firstname)]\n              value: 'Erika'\n          - ct:\n              field: $.members[?(@.lastname)]\n              value: 'Musterfrau'",
+      "expect": {"build": {"ok": true}, "validate": {"valid": true}},
+      "payloads": [
+        {"name": "objects-are-not-comparable", "title": "the filter selects member objects, which are never compared, so ct never matches", "payload": {"originator": "x", "members": [{"firstname": "Max", "lastname": "Mustermann"}]}, "expect": {"match": false}},
+        {"name": "originator-mismatch", "payload": {"originator": "q", "members": []}, "expect": {"match": false}}
+      ]
+    }
+  ]
+}

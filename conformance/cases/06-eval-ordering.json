@@ -1,0 +1,954 @@
+{
+  "description": "Evaluation of lt, le, gt and ge: Comparable ordering of a single actual value.",
+  "cases": [
+    {
+      "id": "order.int",
+      "tags": [
+        "evaluate",
+        "order",
+        "numbers"
+      ],
+      "filter": {
+        "and": [
+          {
+            "lt": {
+              "field": "$.n",
+              "value": 5
+            }
+          },
+          {
+            "le": {
+              "field": "$.n",
+              "value": 5
+            }
+          },
+          {
+            "gt": {
+              "field": "$.n",
+              "value": 5
+            }
+          },
+          {
+            "ge": {
+              "field": "$.n",
+              "value": 5
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "below",
+          "payload": {
+            "n": 4
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "less than",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": "Actual value was not greater than expected value.",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater or equal",
+                "match": false,
+                "causeDescription": "Actual value was not greater or equal to expected value.",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "equal",
+          "payload": {
+            "n": 5
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "less than",
+                "match": false,
+                "causeDescription": "Actual value was not less than expected value",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": "Actual value was not greater than expected value.",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater or equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "above",
+          "payload": {
+            "n": 6
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "less than",
+                "match": false,
+                "causeDescription": "Actual value was not less than expected value",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": false,
+                "causeDescription": "Actual value was not less or equal than expected value.",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater than",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater or equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "double-payload",
+          "title": "int and double are not comparable",
+          "payload": {
+            "n": 4.5
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "less than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "long-payload",
+          "title": "int32 and int64 are not comparable",
+          "payload": {
+            "n": 3000000000
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "less than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "string-payload",
+          "payload": {
+            "n": "6"
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "less than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "missing",
+          "payload": {},
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "less than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "PATH_NOT_FOUND"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "PATH_NOT_FOUND"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "PATH_NOT_FOUND"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "PATH_NOT_FOUND"
+                },
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "multiple",
+          "payload": {
+            "n": [
+              1,
+              2
+            ]
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "less than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "NO_SINGLE_VALUE",
+                  "message": "The evaluation of \"$.n\" did not return a single value. Expected 1 value, got 2."
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "NO_SINGLE_VALUE",
+                  "message": "The evaluation of \"$.n\" did not return a single value. Expected 1 value, got 2."
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "NO_SINGLE_VALUE",
+                  "message": "The evaluation of \"$.n\" did not return a single value. Expected 1 value, got 2."
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "greater or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "NO_SINGLE_VALUE",
+                  "message": "The evaluation of \"$.n\" did not return a single value. Expected 1 value, got 2."
+                },
+                "childOperators": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "order.double",
+      "tags": [
+        "evaluate",
+        "order",
+        "numbers"
+      ],
+      "filter": {
+        "and": [
+          {
+            "gt": {
+              "field": "$.n",
+              "value": 1.5
+            }
+          },
+          {
+            "lt": {
+              "field": "$.n",
+              "value": 2.5
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "between",
+          "payload": {
+            "n": 2.0
+          },
+          "expect": {
+            "match": true
+          }
+        },
+        {
+          "name": "int",
+          "payload": {
+            "n": 2
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "less than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "negative-zero-vs-zero",
+          "payload": {
+            "n": -0.0
+          },
+          "expect": {
+            "match": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "order.zero-sign",
+      "tags": [
+        "evaluate",
+        "order",
+        "numbers",
+        "quirk"
+      ],
+      "filter": {
+        "lt": {
+          "field": "$.n",
+          "value": 0.0
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "negative-zero-is-less",
+          "title": "Double.compareTo orders -0.0 below 0.0",
+          "payload": {
+            "n": -0.0
+          },
+          "expect": {
+            "operatorName": "less than",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "zero",
+          "payload": {
+            "n": 0.0
+          },
+          "expect": {
+            "operatorName": "less than",
+            "match": false,
+            "causeDescription": "Actual value was not less than expected value",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "order.long",
+      "tags": [
+        "evaluate",
+        "order",
+        "numbers"
+      ],
+      "filter": {
+        "ge": {
+          "field": "$.n",
+          "value": 3000000000
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "equal",
+          "payload": {
+            "n": 3000000000
+          },
+          "expect": {
+            "operatorName": "greater or equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "bigger",
+          "payload": {
+            "n": 3000000001
+          },
+          "expect": {
+            "operatorName": "greater or equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "int-payload",
+          "payload": {
+            "n": 1
+          },
+          "expect": {
+            "operatorName": "greater or equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "order.string",
+      "tags": [
+        "evaluate",
+        "order"
+      ],
+      "filter": {
+        "and": [
+          {
+            "gt": {
+              "field": "$.s",
+              "value": "b"
+            }
+          },
+          {
+            "le": {
+              "field": "$.s",
+              "value": "c"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "c",
+          "payload": {
+            "s": "c"
+          },
+          "expect": {
+            "match": true
+          }
+        },
+        {
+          "name": "bb",
+          "payload": {
+            "s": "bb"
+          },
+          "expect": {
+            "match": true
+          }
+        },
+        {
+          "name": "b",
+          "payload": {
+            "s": "b"
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": "Actual value was not greater than expected value.",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "uppercase-sorts-first",
+          "payload": {
+            "s": "C"
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": "Actual value was not greater than expected value.",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "empty",
+          "payload": {
+            "s": ""
+          },
+          "expect": {
+            "match": false
+          }
+        },
+        {
+          "name": "int",
+          "payload": {
+            "s": 3
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": false,
+                "causeDescription": null,
+                "exception": {
+                  "code": "TYPE_MISMATCH"
+                },
+                "childOperators": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "order.string-digits",
+      "tags": [
+        "evaluate",
+        "order",
+        "quirk"
+      ],
+      "filter": {
+        "lt": {
+          "field": "$.s",
+          "value": "9"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "lexicographic",
+          "title": "strings compare lexicographically, not numerically",
+          "payload": {
+            "s": "10"
+          },
+          "expect": {
+            "operatorName": "less than",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "order.string-utf16",
+      "tags": [
+        "evaluate",
+        "order",
+        "unicode",
+        "quirk"
+      ],
+      "filter": {
+        "gt": {
+          "field": "$.s",
+          "value": "😀"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "bmp-private-use-sorts-after-surrogates",
+          "title": "strings compare by UTF-16 code units: U+FFFF > U+1F600",
+          "payload": {
+            "s": "￿"
+          },
+          "expect": {
+            "operatorName": "greater than",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "ascii",
+          "payload": {
+            "s": "z"
+          },
+          "expect": {
+            "operatorName": "greater than",
+            "match": false,
+            "causeDescription": "Actual value was not greater than expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "order.bool",
+      "tags": [
+        "evaluate",
+        "order",
+        "quirk"
+      ],
+      "filter": {
+        "and": [
+          {
+            "gt": {
+              "field": "$.b",
+              "value": false
+            }
+          },
+          {
+            "le": {
+              "field": "$.b",
+              "value": true
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "true",
+          "title": "booleans are ordered false < true",
+          "payload": {
+            "b": true
+          },
+          "expect": {
+            "match": true
+          }
+        },
+        {
+          "name": "false",
+          "payload": {
+            "b": false
+          },
+          "expect": {
+            "match": false,
+            "childOperators": [
+              {
+                "operatorName": "greater than",
+                "match": false,
+                "causeDescription": "Actual value was not greater than expected value.",
+                "exception": null,
+                "childOperators": []
+              },
+              {
+                "operatorName": "less or equal",
+                "match": true,
+                "causeDescription": "",
+                "exception": null,
+                "childOperators": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "order.array-value",
+      "tags": [
+        "evaluate",
+        "order"
+      ],
+      "filter": {
+        "lt": {
+          "field": "$.n",
+          "value": [
+            1
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "type-mismatch",
+          "payload": {
+            "n": 0
+          },
+          "expect": {
+            "operatorName": "less than",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "order.single-element-array",
+      "tags": [
+        "evaluate",
+        "order"
+      ],
+      "filter": {
+        "gt": {
+          "field": "$.n",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "flattened",
+          "payload": {
+            "n": [
+              2
+            ]
+          },
+          "expect": {
+            "operatorName": "greater than",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    }
+  ]
+}

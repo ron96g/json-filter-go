@@ -1,0 +1,3761 @@
+{
+  "description": "Field resolution with Jayway JsonPath 2.9.0 (default configuration).",
+  "cases": [
+    {
+      "id": "path.dot",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.name",
+          "value": "s1"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.bracket-single-quote",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$['store']['name']",
+          "value": "s1"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.bracket-double-quote",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$[\"store\"][\"name\"]",
+          "value": "s1"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.bracket-dotted-key",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$['dotted.key']",
+          "value": "d"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.bracket-space-key",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$['sp ace']",
+          "value": "s"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.bracket-escaped-quote",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$['q\\'uote']",
+          "value": "q"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.dot-hyphen",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.bicycle.color",
+          "value": "red"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.index",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.arr[0]",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.negative-index",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.arr[-1]",
+          "value": 3
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.index-out-of-bounds",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.arr[5]",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.index-union",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.arr[0,2]",
+          "value": 3
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.index-union-single-value",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.arr[0,2]",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.arr[0,2]\" did not return a single value. Expected 1 value, got 2."
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.slice",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.arr[0:2]",
+          "value": 2
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.slice-excludes-end",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.arr[0:2]",
+          "value": 3
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.slice-from",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "nct": {
+          "field": "$.arr[1:]",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.slice-to",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.arr[:1]",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.slice-negative",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.arr[-2:]",
+          "value": 2
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.wildcard-array",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.arr[*]",
+          "value": 2
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.wildcard-object",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.store.bicycle.*",
+          "value": "red"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.property-of-array-items",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.store.book[*].title",
+          "value": "B"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.property-of-array-items-missing",
+      "title": "items without the property are skipped",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "nct": {
+          "field": "$.store.book[*].isbn",
+          "value": "2"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.property-of-array-items-count",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.book[*].isbn",
+          "value": "1"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.store.book[*].isbn\" did not return a single value. Expected 1 value, got 2."
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.nested-arrays-flattened",
+      "title": "each item's array is flattened one level",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.store.book[*].tags",
+          "value": "x"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.deep-scan",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$..price",
+          "value": 12
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.deep-scan-count",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$..price",
+          "value": 8
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$..price\" did not return a single value. Expected 1 value, got 4."
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.deep-scan-property-path",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$..bicycle.color",
+          "value": "red"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.deep-scan-wildcard",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$..*",
+          "value": "red"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-equals",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.book[?(@.price == 12)].title",
+          "value": "B"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-string",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.book[?(@.title == 'C')].price",
+          "value": 20
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-gt",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.store.book[?(@.price > 10)].title",
+          "value": "C"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-exists",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "nct": {
+          "field": "$.store.book[?(@.isbn)].title",
+          "value": "B"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-and",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "nct": {
+          "field": "$.store.book[?(@.price > 5 && @.price < 15)].title",
+          "value": "C"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-or",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "nct": {
+          "field": "$.store.book[?(@.price < 10 || @.title == 'C')].title",
+          "value": "B"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-regex",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.store.book[?(@.title =~ /[ab]/i)].price",
+          "value": 12
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-in",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "nct": {
+          "field": "$.store.book[?(@.title in ['A','C'])].price",
+          "value": 12
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-nin",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.book[?(@.title nin ['A','C'])].price",
+          "value": 12
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-root-reference",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.book[?(@.price == $.store.bicycle.price)].title",
+          "value": "C"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-no-match",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.book[?(@.price > 100)].title",
+          "value": "A"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.store.book[?(@.price > 100)].title\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-objects",
+      "title": "filters selecting objects yield no comparable values",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.book[?(@.price == 8)]",
+          "value": "A"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.store.book[?(@.price == 8)]\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.filter-size",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.book[?(@.tags.length() == 2)].title",
+          "value": "A"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.function-length",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.arr.length()",
+          "value": 3
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.function-sum",
+      "title": "numeric aggregate functions return doubles",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.arr.sum()",
+          "value": 6.0
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.function-max",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "gt": {
+          "field": "$.arr.max()",
+          "value": 2.5
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "greater than",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.property-on-scalar",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.store.name.first",
+          "value": "s"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.property-on-null",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.nil.x",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.property-on-array",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.arr.x",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.missing-intermediate",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.nope.x",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.missing-in-empty-object",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "nct": {
+          "field": "$.empty.x",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "not contains",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.object-value",
+      "title": "an object is not a comparable value and is not searched",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.store.bicycle",
+          "value": "red"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.multi-property",
+      "title": "a multi-property selection yields an object",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$.store.bicycle['color','price']",
+          "value": "red"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": {
+            "store": {
+              "name": "s1",
+              "book": [
+                {
+                  "title": "A",
+                  "price": 8,
+                  "tags": [
+                    "x",
+                    "y"
+                  ],
+                  "isbn": "1"
+                },
+                {
+                  "title": "B",
+                  "price": 12,
+                  "tags": [
+                    "y"
+                  ]
+                },
+                {
+                  "title": "C",
+                  "price": 20,
+                  "tags": [],
+                  "isbn": "3"
+                }
+              ],
+              "bicycle": {
+                "color": "red",
+                "price": 20
+              }
+            },
+            "empty": {},
+            "nil": null,
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "dotted.key": "d",
+            "sp ace": "s",
+            "q'uote": "q"
+          },
+          "expect": {
+            "operatorName": "contains",
+            "match": false,
+            "causeDescription": "Actual value did not contain expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.root-array-document",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$[1]",
+          "value": 2
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": [
+            1,
+            2,
+            3
+          ],
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.root-array-wildcard",
+      "tags": [
+        "evaluate",
+        "jsonpath"
+      ],
+      "filter": {
+        "ct": {
+          "field": "$[*].a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "doc",
+          "payload": [
+            {
+              "a": 1
+            },
+            {
+              "b": 2
+            }
+          ],
+          "expect": {
+            "operatorName": "contains",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    }
+  ]
+}

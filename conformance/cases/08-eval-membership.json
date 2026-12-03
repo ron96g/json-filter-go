@@ -1,0 +1,456 @@
+{
+  "description": "Evaluation of in and nin: the single actual value is (not) equal to one of the listed values.",
+  "cases": [
+    {
+      "id": "in.strings",
+      "tags": [
+        "evaluate",
+        "in"
+      ],
+      "filter": {
+        "in": {
+          "field": "$.s",
+          "value": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "first",
+          "payload": {
+            "s": "a"
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "second",
+          "payload": {
+            "s": "b"
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "none",
+          "payload": {
+            "s": "c"
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": false,
+            "causeDescription": "Actual value was not in expected values.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "missing",
+          "payload": {},
+          "expect": {
+            "operatorName": "in",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "multiple",
+          "payload": {
+            "s": [
+              "a",
+              "b"
+            ]
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.s\" did not return a single value. Expected 1 value, got 2."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "single-element-array",
+          "payload": {
+            "s": [
+              "a"
+            ]
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "in.typed",
+      "tags": [
+        "evaluate",
+        "in",
+        "numbers"
+      ],
+      "filter": {
+        "in": {
+          "field": "$.v",
+          "value": [
+            1,
+            "2",
+            true,
+            3.5,
+            3000000000
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "int",
+          "payload": {
+            "v": 1
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "int-as-string",
+          "payload": {
+            "v": "1"
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": false,
+            "causeDescription": "Actual value was not in expected values.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "string",
+          "payload": {
+            "v": "2"
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "int-for-string",
+          "payload": {
+            "v": 2
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": false,
+            "causeDescription": "Actual value was not in expected values.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "bool",
+          "payload": {
+            "v": true
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "double",
+          "payload": {
+            "v": 3.5
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "double-for-int",
+          "payload": {
+            "v": 1.0
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": false,
+            "causeDescription": "Actual value was not in expected values.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "long",
+          "payload": {
+            "v": 3000000000
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "in.empty",
+      "tags": [
+        "evaluate",
+        "in"
+      ],
+      "filter": {
+        "in": {
+          "field": "$.s",
+          "value": []
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "never",
+          "payload": {
+            "s": "a"
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": false,
+            "causeDescription": "Actual value was not in expected values.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "missing-still-raises",
+          "title": "the actual value is resolved even if the list is empty",
+          "payload": {},
+          "expect": {
+            "operatorName": "in",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "in.nested-list",
+      "tags": [
+        "evaluate",
+        "in",
+        "quirk"
+      ],
+      "filter": {
+        "in": {
+          "field": "$.s",
+          "value": [
+            [
+              "a"
+            ]
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "never",
+          "title": "a nested list is never equal to a single value",
+          "payload": {
+            "s": "a"
+          },
+          "expect": {
+            "operatorName": "in",
+            "match": false,
+            "causeDescription": "Actual value was not in expected values.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "nin.strings",
+      "tags": [
+        "evaluate",
+        "nin"
+      ],
+      "filter": {
+        "nin": {
+          "field": "$.s",
+          "value": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "none",
+          "payload": {
+            "s": "c"
+          },
+          "expect": {
+            "operatorName": "nin",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "listed",
+          "payload": {
+            "s": "a"
+          },
+          "expect": {
+            "operatorName": "nin",
+            "match": false,
+            "causeDescription": "Actual value was in expected values.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "other-type",
+          "payload": {
+            "s": 1
+          },
+          "expect": {
+            "operatorName": "nin",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "missing",
+          "title": "a missing field does not satisfy nin",
+          "payload": {},
+          "expect": {
+            "operatorName": "nin",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "null",
+          "payload": {
+            "s": null
+          },
+          "expect": {
+            "operatorName": "nin",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.s\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "nin.empty",
+      "tags": [
+        "evaluate",
+        "nin"
+      ],
+      "filter": {
+        "nin": {
+          "field": "$.s",
+          "value": []
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "always",
+          "payload": {
+            "s": "a"
+          },
+          "expect": {
+            "operatorName": "nin",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    }
+  ]
+}

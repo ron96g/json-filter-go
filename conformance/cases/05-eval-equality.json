@@ -1,0 +1,720 @@
+{
+  "description": "Evaluation of eq and ne: typed equality of a single actual value.",
+  "cases": [
+    {
+      "id": "eq.string",
+      "tags": [
+        "evaluate",
+        "eq"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.s",
+          "value": "abc"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "equal",
+          "payload": {
+            "s": "abc"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "different",
+          "payload": {
+            "s": "abd"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "case-sensitive",
+          "payload": {
+            "s": "ABC"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "number-payload",
+          "payload": {
+            "s": 1
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "missing",
+          "payload": {
+            "t": "abc"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "null",
+          "title": "JSON null is not a comparable value",
+          "payload": {
+            "s": null
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.s\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "object",
+          "title": "objects are not comparable values",
+          "payload": {
+            "s": {
+              "x": "abc"
+            }
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.s\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "single-element-array",
+          "title": "an array with one comparable element behaves like that element",
+          "payload": {
+            "s": [
+              "abc"
+            ]
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "nested-single-element-array",
+          "title": "nested arrays are flattened one level",
+          "payload": {
+            "s": [
+              [
+                "abc"
+              ]
+            ]
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "double-nested-array",
+          "title": "only one level is flattened",
+          "payload": {
+            "s": [
+              [
+                [
+                  "abc"
+                ]
+              ]
+            ]
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.s\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "two-elements",
+          "payload": {
+            "s": [
+              "abc",
+              "abc"
+            ]
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.s\" did not return a single value. Expected 1 value, got 2."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "empty-array",
+          "payload": {
+            "s": []
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.s\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "array-with-object",
+          "title": "non comparable array elements are dropped",
+          "payload": {
+            "s": [
+              "abc",
+              {
+                "a": 1
+              }
+            ]
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "eq.int",
+      "tags": [
+        "evaluate",
+        "eq",
+        "numbers"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.n",
+          "value": 5
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "equal",
+          "payload": {
+            "n": 5
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "different",
+          "payload": {
+            "n": 6
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "decimal",
+          "title": "5.0 is a double and never equals the integer 5",
+          "payload": {
+            "n": 5.0
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "string",
+          "payload": {
+            "n": "5"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "negative",
+          "payload": {
+            "n": -5
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "eq.double",
+      "tags": [
+        "evaluate",
+        "eq",
+        "numbers"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.n",
+          "value": 5.0
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "equal",
+          "payload": {
+            "n": 5.0
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "int",
+          "payload": {
+            "n": 5
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "exponent",
+          "payload": {
+            "n": 5.0
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "eq.bool",
+      "tags": [
+        "evaluate",
+        "eq"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.b",
+          "value": true
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "equal",
+          "payload": {
+            "b": true
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "false",
+          "payload": {
+            "b": false
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "string",
+          "payload": {
+            "b": "true"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "eq.array-value",
+      "tags": [
+        "evaluate",
+        "eq",
+        "quirk"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": [
+            "x"
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "never-matches",
+          "title": "an array value is never equal to a single comparable value",
+          "payload": {
+            "a": [
+              "x"
+            ]
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "scalar",
+          "payload": {
+            "a": "x"
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": "Actual value did not equal expected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne.string",
+      "tags": [
+        "evaluate",
+        "ne"
+      ],
+      "filter": {
+        "ne": {
+          "field": "$.s",
+          "value": "abc"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "different",
+          "payload": {
+            "s": "x"
+          },
+          "expect": {
+            "operatorName": "not equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "equal",
+          "payload": {
+            "s": "abc"
+          },
+          "expect": {
+            "operatorName": "not equal",
+            "match": false,
+            "causeDescription": "Actual value was equal to unexpected value.",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "other-type",
+          "payload": {
+            "s": 1
+          },
+          "expect": {
+            "operatorName": "not equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "missing",
+          "title": "a missing field does not satisfy ne",
+          "payload": {},
+          "expect": {
+            "operatorName": "not equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "null",
+          "payload": {
+            "s": null
+          },
+          "expect": {
+            "operatorName": "not equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.s\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "multiple",
+          "payload": {
+            "s": [
+              "a",
+              "b"
+            ]
+          },
+          "expect": {
+            "operatorName": "not equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$.s\" did not return a single value. Expected 1 value, got 2."
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ne.array-value",
+      "tags": [
+        "evaluate",
+        "ne",
+        "quirk"
+      ],
+      "filter": {
+        "ne": {
+          "field": "$.a",
+          "value": [
+            1
+          ]
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "always-matches",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "operatorName": "not equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "eq.upstream-tooManyActualValues",
+      "tags": [
+        "evaluate",
+        "eq",
+        "upstream-fixture"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$..type",
+          "value": "bar"
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "two-values",
+          "title": "upstream tooManyActualValuesFilter.yaml/Payload.json",
+          "payload": {
+            "types": [
+              {
+                "type": "foo"
+              },
+              {
+                "type": "bar"
+              }
+            ]
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$..type\" did not return a single value. Expected 1 value, got 2."
+            },
+            "childOperators": []
+          }
+        },
+        {
+          "name": "one-value",
+          "payload": {
+            "types": [
+              {
+                "type": "bar"
+              }
+            ]
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": true,
+            "causeDescription": "",
+            "exception": null,
+            "childOperators": []
+          }
+        },
+        {
+          "name": "no-value",
+          "title": "indefinite paths without results do not raise",
+          "payload": {
+            "types": []
+          },
+          "expect": {
+            "operatorName": "equal",
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NO_SINGLE_VALUE",
+              "message": "The evaluation of \"$..type\" did not return a single value. Expected 1 value, got 0."
+            },
+            "childOperators": []
+          }
+        }
+      ]
+    }
+  ]
+}
