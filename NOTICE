@@ -1,0 +1,5 @@
+json-filter-go
+Copyright 2026 Deutsche Telekom AG
+
+This product is a port of JSON-Filter (https://github.com/telekom/JSON-Filter),
+Copyright 2022-2024 Deutsche Telekom AG, licensed under the Apache License 2.0.

@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Deutsche Telekom AG
+#
+# SPDX-License-Identifier: CC0-1.0
+
+version = 1
+
+# JSON data files cannot carry comment headers.
+[[annotations]]
+path = ["conformance/cases/**", "conformance/golden/**", "spec/schema/**", "docs/proofs/*.json"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Deutsche Telekom AG"
+SPDX-License-Identifier = "Apache-2.0"

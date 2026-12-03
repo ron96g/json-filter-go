@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Deutsche Telekom AG
+#
+# SPDX-License-Identifier: CC0-1.0
+
+/build/
+/adapters/java/build/
+/adapters/java/.gradle/
+/adapters/jsonschema/node_modules/
+.idea/
+.vscode/
+*.out
+__pycache__/
