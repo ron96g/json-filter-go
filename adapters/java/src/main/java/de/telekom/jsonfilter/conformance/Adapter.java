@@ -15,6 +15,7 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import com.jayway.jsonpath.InvalidJsonException;
 import com.jayway.jsonpath.InvalidPathException;
 import com.jayway.jsonpath.JsonPath;
+import com.jayway.jsonpath.JsonPathException;
 import com.jayway.jsonpath.PathNotFoundException;
 import com.jayway.jsonpath.internal.path.PathCompiler;
 import de.telekom.jsonfilter.Validator;
@@ -79,10 +80,13 @@ public final class Adapter {
                 continue;
             }
             ObjectNode response;
+            JsonNode request = null;
             try {
-                response = handle((ObjectNode) PROTOCOL.readTree(line));
+                request = PROTOCOL.readTree(line);
+                response = handle((ObjectNode) request);
             } catch (Throwable t) {
                 response = F.objectNode();
+                if (request != null) response.set("id", request.get("id"));
                 response.put("adapterError", t.toString());
             }
             out.println(PROTOCOL.writeValueAsString(response));
@@ -330,7 +334,7 @@ public final class Adapter {
                     else if (e instanceof InvalidJsonException) code = "INVALID_PAYLOAD";
                     else if (e instanceof IllegalArgumentException) {
                         code = String.valueOf(e.getMessage()).startsWith("path") ? "INVALID_PATH" : "INVALID_PAYLOAD";
-                    }
+                    } else if (e instanceof JsonPathException) code = "JSONPATH_ERROR";
                 }
             }
             if (code == null && c.getOperator() == ComparisonOperatorEnum.RX && c.getExpectedValue() instanceof String regex) {
@@ -357,6 +361,8 @@ public final class Adapter {
             }
         }
         if (t instanceof ClassCastException) return genericError("RUNTIME_TYPE_ERROR", t);
+        // Only possible source: validating an rx operator without expected value (Pattern.compile(null)).
+        if (t instanceof NullPointerException) return genericError("NULL_EXPECTED_VALUE", t);
         if (t instanceof JsonProcessingException jpe) {
             // ObjectMapper.readValue(String, ...) wraps the OperatorParsingException without setting a cause.
             var original = jpe.getOriginalMessage();

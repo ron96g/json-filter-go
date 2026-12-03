@@ -1,0 +1,12 @@
+{
+  "description": "Statements of the Go port (root package github.com/ron96g/json-filter-go) that are executed neither by the conformance suite nor by the Go binding tests. Each item carries a proof that it cannot be executed. scripts/go_coverage.py fails if the set of missed blocks differs from this list in any way.",
+  "items": [
+    {
+      "file": "parse.go",
+      "source": "return ValidationResult{ValidationError: err.Error(), Code: CodeSyntax, Err: err}",
+      "statements": 1,
+      "missed": "parseValidation for an error that is not a *ParseError",
+      "proof": "parseValidation is called with (a) syntaxError(err), which returns *ParseError, and (b) errors returned by build. build returns errors only from deserializer.parse/comparison: nodeError (*ParseError), complexityError (*ParseError), comparison's explicit &ParseError{...} literals, and newComparison. newComparison returns a non-ParseError only if kind is not a comparison (impossible: comparison() is only called for kind.IsComparison()) or if normalize fails (impossible: the value comes from valueFromNode, which only returns string, bool, int32, int64, *big.Int, float64 and []any of those, all accepted by normalize). Hence err is always a *ParseError and errors.As succeeds."
+    }
+  ]
+}

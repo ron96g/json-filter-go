@@ -263,6 +263,25 @@
             "childOperators": []
           }
         }
+      ],
+      "deviations": [
+        {
+          "impl": "go",
+          "sections": [
+            "validate"
+          ],
+          "expect": {
+            "validate": {
+              "valid": false,
+              "operator": "regex",
+              "error": {
+                "code": "RUNTIME_TYPE_ERROR"
+              }
+            }
+          },
+          "reason": "The reference lets an unchecked ClassCastException escape (Java programming error); the Go port reports the same error code as a regular invalid result instead of panicking.",
+          "doc": "docs/deviations.md#d1-escaped-unchecked-exceptions"
+        }
       ]
     },
     {
@@ -398,6 +417,95 @@
           "operator": "or",
           "error": {
             "code": "CHILDREN_INVALID"
+          }
+        }
+      }
+    },
+    {
+      "id": "construct.escaping-child",
+      "title": "An exception thrown while validating a child propagates through the logic operator",
+      "tags": [
+        "construct",
+        "quirk"
+      ],
+      "construct": {
+        "or": [
+          {
+            "and": [
+              {
+                "rx": {
+                  "field": "$.a",
+                  "value": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": null,
+          "escaped": true,
+          "error": {
+            "code": "RUNTIME_TYPE_ERROR"
+          }
+        }
+      },
+      "deviations": [
+        {
+          "impl": "go",
+          "sections": [
+            "validate"
+          ],
+          "expect": {
+            "validate": {
+              "valid": false,
+              "operator": "regex",
+              "error": {
+                "code": "RUNTIME_TYPE_ERROR"
+              }
+            }
+          },
+          "reason": "The reference lets an unchecked exception escape from validate() (it propagates through logic operators); the Go port returns the same error code as a regular invalid result, unchanged by the enclosing logic operators.",
+          "doc": "docs/deviations.md#d1-escaped-unchecked-exceptions"
+        }
+      ]
+    },
+    {
+      "id": "construct.short-circuit-validation",
+      "title": "Validation stops at the first invalid child, so a later child that would throw is not validated",
+      "tags": [
+        "construct"
+      ],
+      "construct": {
+        "and": [
+          {
+            "eq": {
+              "field": "$[",
+              "value": 1
+            }
+          },
+          {
+            "rx": {
+              "field": "$.a",
+              "value": 5
+            }
+          }
+        ]
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": false,
+          "operator": "and",
+          "error": {
+            "code": "CHILDREN_INVALID",
+            "message": "One or more children are not valid"
           }
         }
       }
@@ -699,6 +807,148 @@
               "code": "NULL_EXPECTED_VALUE"
             },
             "childOperators": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct.null-value-rx",
+      "title": "rx without expected value raises once the actual value is a string",
+      "tags": [
+        "construct",
+        "null"
+      ],
+      "construct": {
+        "rx": {
+          "field": "$.a",
+          "value": null
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": null,
+          "escaped": true,
+          "error": {
+            "code": "NULL_EXPECTED_VALUE"
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "string",
+          "payload": {
+            "a": "x"
+          },
+          "expect": {
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NULL_EXPECTED_VALUE"
+            }
+          }
+        },
+        {
+          "name": "number",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "TYPE_MISMATCH"
+            }
+          }
+        },
+        {
+          "name": "missing",
+          "payload": {},
+          "expect": {
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "PATH_NOT_FOUND"
+            }
+          }
+        }
+      ],
+      "deviations": [
+        {
+          "impl": "go",
+          "sections": [
+            "validate"
+          ],
+          "expect": {
+            "validate": {
+              "valid": false,
+              "operator": "regex",
+              "error": {
+                "code": "NULL_EXPECTED_VALUE"
+              }
+            }
+          },
+          "reason": "The reference lets an unchecked NullPointerException escape from validate(); the Go port reports the same error code as a regular invalid result instead of panicking.",
+          "doc": "docs/deviations.md#d1-escaped-unchecked-exceptions"
+        }
+      ]
+    },
+    {
+      "id": "construct.null-value-in",
+      "title": "in/nin accept a null list; evaluation fails before the field is resolved",
+      "tags": [
+        "construct",
+        "null",
+        "quirk"
+      ],
+      "construct": {
+        "nin": {
+          "field": "$.a",
+          "value": null
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        },
+        "validate": {
+          "valid": true
+        },
+        "serialize": {
+          "ok": true,
+          "value": {
+            "nin": {
+              "field": "$.a",
+              "value": null
+            }
+          }
+        }
+      },
+      "payloads": [
+        {
+          "name": "present",
+          "payload": {
+            "a": 1
+          },
+          "expect": {
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NULL_EXPECTED_VALUE"
+            }
+          }
+        },
+        {
+          "name": "missing",
+          "payload": {},
+          "expect": {
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "NULL_EXPECTED_VALUE"
+            }
           }
         }
       ]

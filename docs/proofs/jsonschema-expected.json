@@ -477,6 +477,46 @@
    "id": "construct.names-case-insensitive",
    "status": "unsupported",
    "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.escaping-child",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.short-circuit-validation",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-rx#string",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-rx#number",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-rx#missing",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-in#present",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "construct.null-value-in#missing",
+   "status": "unsupported",
+   "category": "NA-programmatic-api"
+  },
+  {
+   "id": "path.function-error#doc",
+   "status": "unsupported",
+   "category": "P7-arithmetic-aggregate"
   }
  ]
 }

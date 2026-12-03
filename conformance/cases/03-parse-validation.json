@@ -108,7 +108,25 @@
             "code": "RUNTIME_TYPE_ERROR"
           }
         }
-      }
+      },
+      "deviations": [
+        {
+          "impl": "go",
+          "sections": [
+            "isValidFilter"
+          ],
+          "expect": {
+            "isValidFilter": {
+              "valid": false,
+              "error": {
+                "code": "RUNTIME_TYPE_ERROR"
+              }
+            }
+          },
+          "reason": "The reference lets an unchecked ClassCastException escape (Java programming error); the Go port reports the same error code as a regular invalid result instead of panicking.",
+          "doc": "docs/deviations.md#d1-escaped-unchecked-exceptions"
+        }
+      ]
     },
     {
       "id": "validation.regex-array",
@@ -133,7 +151,25 @@
             "code": "RUNTIME_TYPE_ERROR"
           }
         }
-      }
+      },
+      "deviations": [
+        {
+          "impl": "go",
+          "sections": [
+            "isValidFilter"
+          ],
+          "expect": {
+            "isValidFilter": {
+              "valid": false,
+              "error": {
+                "code": "RUNTIME_TYPE_ERROR"
+              }
+            }
+          },
+          "reason": "The reference lets an unchecked ClassCastException escape (Java programming error); the Go port reports the same error code as a regular invalid result instead of panicking.",
+          "doc": "docs/deviations.md#d1-escaped-unchecked-exceptions"
+        }
+      ]
     },
     {
       "id": "validation.regex-invalid-path-first",
@@ -188,7 +224,25 @@
             "code": "RUNTIME_TYPE_ERROR"
           }
         }
-      }
+      },
+      "deviations": [
+        {
+          "impl": "go",
+          "sections": [
+            "isValidFilter"
+          ],
+          "expect": {
+            "isValidFilter": {
+              "valid": false,
+              "error": {
+                "code": "RUNTIME_TYPE_ERROR"
+              }
+            }
+          },
+          "reason": "The reference lets an unchecked ClassCastException escape (Java programming error); the Go port reports the same error code as a regular invalid result instead of panicking.",
+          "doc": "docs/deviations.md#d1-escaped-unchecked-exceptions"
+        }
+      ]
     },
     {
       "id": "validation.nin-not-list",
@@ -210,7 +264,25 @@
             "code": "RUNTIME_TYPE_ERROR"
           }
         }
-      }
+      },
+      "deviations": [
+        {
+          "impl": "go",
+          "sections": [
+            "isValidFilter"
+          ],
+          "expect": {
+            "isValidFilter": {
+              "valid": false,
+              "error": {
+                "code": "RUNTIME_TYPE_ERROR"
+              }
+            }
+          },
+          "reason": "The reference lets an unchecked ClassCastException escape (Java programming error); the Go port reports the same error code as a regular invalid result instead of panicking.",
+          "doc": "docs/deviations.md#d1-escaped-unchecked-exceptions"
+        }
+      ]
     },
     {
       "id": "validation.in-empty-list",

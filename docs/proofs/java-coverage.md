@@ -16,7 +16,7 @@ language-agnostic meaning, which is covered by binding tests. Every expectation 
 
 1. `adapters/java` compiles the **unmodified** upstream sources (git submodule) in a separate source set, with the
    dependency versions copied verbatim from upstream's `build.gradle`.
-2. The runner sends all 378 requests of the 239 cases to the adapter process, which runs with the JaCoCo agent
+2. The runner sends all 387 requests of the 245 cases to the adapter process, which runs with the JaCoCo agent
    restricted to `de.telekom.jsonfilter.*` (adapter classes excluded).
 3. JaCoCo reports coverage of the upstream class files only (report: `build/java/coverage-suite-html`).
 4. The binding tests (`adapters/java/src/test/java`) run under Gradle's JaCoCo integration (with `-ea`); both
@@ -35,7 +35,7 @@ language-agnostic meaning, which is covered by binding tests. Every expectation 
 | Method      | 90/94             | 94/94 (100 %)         | 0                                    |
 | Class       | 24/24             | 24/24 (100 %)         | 0                                    |
 
-Spec check: 378/378 requests pass. Golden check (replay against the committed recording): 378/378, i.e. the
+Spec check: 387/387 requests pass. Golden check (replay against the committed recording): 387/387, i.e. the
 reference is deterministic for the suite.
 
 ### What only the binding tests cover

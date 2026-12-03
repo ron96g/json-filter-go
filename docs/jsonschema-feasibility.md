@@ -31,29 +31,30 @@ mode); payloads with `JSON.parse`.
 
 ## Result
 
-378 requests (239 cases):
+387 requests (245 cases):
 
 | Outcome | Requests | Share | Meaning |
 |---|---:|---:|---|
-| pass | 283 | 74.9 % | same validity and match result as the reference |
-| fail — P2 number identity | 12 | 3.2 % | impossible, see P2 |
+| pass | 284 | 73.4 % | same validity and match result as the reference |
+| fail — P2 number identity | 12 | 3.1 % | impossible, see P2 |
 | fail — P5 document parsing | 8 | 2.1 % | outside JSON Schema, see P5 |
-| fail — P4 regex dialect | 7 | 1.9 % | impossible, see P4 |
+| fail — P4 regex dialect | 7 | 1.8 % | impossible, see P4 |
 | fail — P1 member order | 1 | 0.3 % | impossible, see P1 |
-| unsupported — not implemented | 33 | 8.7 % | expressible, translator does not cover it (JsonPath filters, unions, slices, Java regex classes, `length()`/`max()`) |
-| unsupported — programmatic API | 21 | 5.6 % | building operators in code has no schema counterpart |
+| unsupported — not implemented | 33 | 8.5 % | expressible, translator does not cover it (JsonPath filters, unions, slices, Java regex classes, `length()`/`max()`) |
+| unsupported — programmatic API | 28 | 7.2 % | building operators in code has no schema counterpart |
 | unsupported — P3 counting over object members | 5 | 1.3 % | impossible, see P3 |
-| unsupported — validator limitation | 4 | 1.1 % | expressible, but Ajv compares numbers as IEEE doubles |
+| unsupported — validator limitation | 4 | 1.0 % | expressible, but Ajv compares numbers as IEEE doubles |
 | unsupported — P6 position from the end | 2 | 0.5 % | impossible, see P6 |
-| unsupported — P7 arithmetic aggregate | 1 | 0.3 % | impossible, see P7 |
+| unsupported — P7 arithmetic aggregate | 2 | 0.5 % | impossible, see P7 |
 | unsupported — P8 cross-instance comparison | 1 | 0.3 % | impossible, see P8 |
 
 Per question:
 
-* **Syntax:** for 346 of the 357 parse decisions (96.9 %) the schema agrees with the reference. Of the 11
+* **Syntax:** for 348 of the 359 parse decisions (96.9 %) the schema agrees with the reference. Of the 11
   disagreements, 3 stem from the parser (P5); 8 are impossible to fix within JSON Schema (P1, P4).
-* **Semantics:** 209 of the 297 evaluations (70.4 %) are compiled and agree with the reference; every compiled filter
-  that disagrees does so for a proven reason (P2, P5). No compiled filter disagrees because of a translation error.
+* **Semantics:** 210 of the 304 evaluations (69.1 %; 74.5 % of the 282 parsed filters) are compiled and agree with
+  the reference; every compiled filter that disagrees does so for a proven reason (P2, P5). No compiled filter
+  disagrees because of a translation error.
 
 The exact per-request classification is [docs/proofs/jsonschema-expected.json](proofs/jsonschema-expected.json).
 

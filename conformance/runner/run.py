@@ -123,6 +123,15 @@ def subset_diff(expected: Any, actual: Any, path: str = "$") -> list[str]:
     return []
 
 
+def unclassified(value: Any) -> bool:
+    """True if an error anywhere in the value carries the code UNCLASSIFIED (never acceptable)."""
+    if isinstance(value, dict):
+        return value.get("code") == "UNCLASSIFIED" or any(unclassified(v) for v in value.values())
+    if isinstance(value, list):
+        return any(unclassified(v) for v in value)
+    return False
+
+
 def strip_non_normative(value: Any) -> Any:
     if isinstance(value, dict):
         return {k: strip_non_normative(v) for k, v in value.items() if k not in NON_NORMATIVE_KEYS}
@@ -321,6 +330,8 @@ def check(req: dict, case: dict, payload: dict | None, resp: dict, golden: dict 
 
     actual = project({k: v for k, v in resp.items() if k != "id"}, profile)
     problems = ["spec " + p for p in subset_diff(project(expect, profile), actual)]
+    if unclassified(resp):
+        problems.append("response contains an UNCLASSIFIED error (the adapter could not classify it)")
 
     if golden is not None:
         recorded = golden.get(req["id"])

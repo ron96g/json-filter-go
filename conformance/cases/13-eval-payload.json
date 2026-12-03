@@ -263,6 +263,39 @@
           }
         }
       ]
+    },
+    {
+      "id": "payload.number-format",
+      "title": "json-smart lets a NumberFormatException escape for a 20+ digit integer followed by a control character",
+      "tags": [
+        "evaluate",
+        "payload",
+        "quirk"
+      ],
+      "filter": {
+        "eq": {
+          "field": "$.a",
+          "value": 1
+        }
+      },
+      "expect": {
+        "build": {
+          "ok": true
+        }
+      },
+      "payloads": [
+        {
+          "name": "long-int-control-char",
+          "payloadText": "[11111111111111111111\u0001]",
+          "expect": {
+            "match": false,
+            "causeDescription": null,
+            "exception": {
+              "code": "INVALID_PAYLOAD"
+            }
+          }
+        }
+      ]
     }
   ]
 }
