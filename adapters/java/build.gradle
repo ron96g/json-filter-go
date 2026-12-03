@@ -1,0 +1,109 @@
+// SPDX-FileCopyrightText: 2026 Deutsche Telekom AG
+//
+// SPDX-License-Identifier: Apache-2.0
+
+// Conformance adapter for the reference (Java) implementation.
+//
+// The reference implementation is compiled from the *unmodified* upstream sources
+// (git submodule ../../upstream/JSON-Filter pinned to the baseline commit) into its own
+// source set "upstream", so coverage can be reported for upstream classes only.
+// Dependency versions are copied verbatim from upstream/JSON-Filter/build.gradle.
+
+plugins {
+    id 'java'
+    id 'application'
+    id 'jacoco'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+def upstreamDir = file('../../upstream/JSON-Filter')
+
+sourceSets {
+    upstream {
+        java {
+            srcDirs = [new File(upstreamDir, 'src/main/java')]
+        }
+    }
+    main {
+        compileClasspath += upstream.output
+        runtimeClasspath += upstream.output
+    }
+    test {
+        compileClasspath += upstream.output
+        runtimeClasspath += upstream.output
+    }
+}
+
+configurations {
+    implementation.extendsFrom upstreamImplementation
+    jacocoAgentRuntime { transitive = false }
+    jacocoCliRuntime { transitive = false }
+}
+
+def lombok = 'org.projectlombok:lombok:1.18.32'
+
+dependencies {
+    // --- verbatim from upstream/JSON-Filter/build.gradle (baseline ff38a57) ---
+    upstreamCompileOnly lombok
+    upstreamAnnotationProcessor lombok
+    upstreamImplementation 'org.slf4j:slf4j-api:2.0.12'
+    upstreamImplementation 'com.fasterxml.jackson.core:jackson-databind:2.17.0'
+    upstreamImplementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.17.0'
+    upstreamImplementation 'org.apache.commons:commons-lang3:3.14.0'
+    upstreamImplementation 'com.jayway.jsonpath:json-path:2.9.0'
+    upstreamImplementation 'net.minidev:json-smart:2.5.1'
+    // ---------------------------------------------------------------------------
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.2'
+
+    jacocoAgentRuntime 'org.jacoco:org.jacoco.agent:0.8.11:runtime'
+    jacocoCliRuntime 'org.jacoco:org.jacoco.cli:0.8.11:nodeps'
+}
+
+application {
+    mainClass = 'de.telekom.jsonfilter.conformance.Adapter'
+}
+
+test {
+    useJUnitPlatform()
+    jacoco {
+        includes = ['de.telekom.jsonfilter.*']
+        excludes = ['de.telekom.jsonfilter.conformance.*']
+    }
+}
+
+// Copies the JaCoCo agent/CLI and records the Java 21 launcher so that the
+// conformance scripts can run the adapter (and measure coverage) without Gradle.
+tasks.register('conformanceTools') {
+    dependsOn 'installDist'
+    def toolsDir = layout.buildDirectory.dir('conformance-tools')
+    def launcher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    outputs.dir toolsDir
+    doLast {
+        def dir = toolsDir.get().asFile
+        dir.mkdirs()
+        copy {
+            from configurations.jacocoAgentRuntime
+            into dir
+            rename { 'jacocoagent.jar' }
+        }
+        copy {
+            from configurations.jacocoCliRuntime
+            into dir
+            rename { 'jacococli.jar' }
+        }
+        new File(dir, 'java-launcher.txt').text = launcher.get().executablePath.asFile.absolutePath
+        new File(dir, 'upstream-classes.txt').text = sourceSets.upstream.output.classesDirs.files*.absolutePath.join('\n')
+        new File(dir, 'upstream-sources.txt').text = sourceSets.upstream.java.srcDirs*.absolutePath.join('\n')
+    }
+}
