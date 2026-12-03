@@ -1,0 +1,43 @@
+internal/jsonsmart/corpus_test.go
+  s_72543d2a9b75dd::t_6f2c09df341aa9 1-989
+internal/jsonsmart/errors.go
+  s_72543d2a9b75dd::t_c895dc66940fcb 1-88
+internal/jsonsmart/number.go
+  s_72543d2a9b75dd::t_f72112e319464a 1-197
+internal/jsonsmart/parse.go
+  s_72543d2a9b75dd::t_3c78221b672ae6 1-452
+internal/jsonsmart/parse_test.go
+  s_72543d2a9b75dd::t_35abf71305acfa 1-158
+internal/jsonsmart/testdata/oracle/Oracle.java
+  s_49b3756f77dcbf::t_1febf867036fb7 1-71
+internal/jsonsmart/testdata/oracle/README.md
+  s_49b3756f77dcbf::t_17b3bc30bfd723 1-17
+internal/jsonsmart/testdata/oracle/gen.go
+  s_49b3756f77dcbf::t_d66057955cd12c 1-204
+internal/jsonsmart/testdata/oracle/inputs.hex
+  s_49b3756f77dcbf::t_130388ea107814 1-973
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "78161ead4b047517f7347e3c961e33ebb4375abd",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    },
+    "s_72543d2a9b75dd": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "190c3d09-e444-4a20-adcd-781799ff6e82",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
