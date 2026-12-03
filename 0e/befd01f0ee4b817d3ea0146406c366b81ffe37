@@ -1,0 +1,37 @@
+LICENSES/Unicode-3.0.txt
+  s_49b3756f77dcbf::t_cf1407f23818bb 1-39
+internal/javaregex/blocks.go
+  s_49b3756f77dcbf::t_07820d9bd84633 1-342
+internal/javaregex/oracle_test.go
+  s_49b3756f77dcbf::t_f785acb2af7d10 1-65
+internal/javaregex/properties.go
+  s_49b3756f77dcbf::t_799e48b38bb206 1-193
+internal/javaregex/regex.go
+  s_49b3756f77dcbf::t_ac917aeb381738 1-876
+internal/javaregex/runeset.go
+  s_49b3756f77dcbf::t_cf36fc10a0db14 1-166
+internal/javaregex/testdata/java-oracle.json
+  s_49b3756f77dcbf::t_f7a4e067fecfc7 1-1126
+internal/javaregex/testdata/oracle/Rx.java
+  s_49b3756f77dcbf::t_aa11028ff13913 1-22
+internal/javaregex/testdata/oracle/corpus.py
+  s_49b3756f77dcbf::t_c621b7bdbcf1c9 1-30
+internal/javaregex/testdata/oracle/gen.sh
+  s_49b3756f77dcbf::t_c07903d995b87e 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "0ebefd01f0ee4b817d3ea0146406c366b81ffe37",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
