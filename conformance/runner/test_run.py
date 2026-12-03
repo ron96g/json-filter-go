@@ -87,6 +87,11 @@ class CheckTest(unittest.TestCase):
         resp = {"id": "c#p", "build": {"ok": False}, "evaluate": {"unsupported": "why"}}
         self.assertEqual(run.check(req, case, payload, resp, golden, "x", "match")[0], "fail", "build is still checked")
 
+    def test_unclassified_is_always_a_failure(self):
+        req, case, payload = run.to_requests(self.CASE)[0]
+        resp = {"id": "c#p", "build": {"ok": True}, "evaluate": {"match": True, "exception": {"code": "UNCLASSIFIED"}}}
+        self.assertEqual(run.check(req, case, payload, resp, None, "x", "full")[0], "fail")
+
     def test_adapter_error_and_unsupported(self):
         req, case, payload = run.to_requests(self.CASE)[0]
         self.assertEqual(run.check(req, case, payload, {"id": "c#p", "adapterError": "boom"}, None, "x", "full")[0], "error")

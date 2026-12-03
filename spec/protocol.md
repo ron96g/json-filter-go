@@ -122,6 +122,7 @@ node, `"<empty>"` if the serializer produced no output and `null` if the result 
 | `INVALID_PAYLOAD`      | evaluate                      | The payload cannot be read as a document.                                                   |
 | `TYPE_MISMATCH`        | evaluate                      | The actual and expected value cannot be compared (e.g. int vs. double, number vs. string). |
 | `NULL_EXPECTED_VALUE`  | evaluate                      | A programmatically built operator has a `null` expected value.                              |
+| `JSONPATH_ERROR`       | evaluate                      | Any other JsonPath evaluation error (e.g. a path function applied to unsuitable values).    |
 | `SERIALIZATION_ERROR`  | serialize                     | The serializer failed.                                                                      |
 | `UNCLASSIFIED`         | any                           | The adapter could not classify the error. Never expected; always a failure.                 |
 
