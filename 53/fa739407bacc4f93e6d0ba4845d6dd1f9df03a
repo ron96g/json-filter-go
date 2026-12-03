@@ -1,0 +1,31 @@
+spec/SPEC.md
+  s_49b3756f77dcbf::t_d147b6a6958795 1-222
+docs/proofs/java-coverage.md
+  s_49b3756f77dcbf::t_23bacddc8db7af 1-76
+docs/findings.md
+  s_49b3756f77dcbf::t_f0e5cf4eef8aff 1-42
+docs/adr/0001-language-agnostic-conformance-suite.md
+  s_49b3756f77dcbf::t_90d1bf5964bc86 1-35
+docs/adr/0002-reference-oracle-and-golden-record.md
+  s_49b3756f77dcbf::t_9bc53c98d4dffb 1-33
+docs/adr/0003-normalized-error-model.md
+  s_49b3756f77dcbf::t_794b51a65633a8 1-33
+docs/proofs/java-unreachable.json
+  s_49b3756f77dcbf::t_2b9bbed2a39813 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "53fa739407bacc4f93e6d0ba4845d6dd1f9df03a",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
