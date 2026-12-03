@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ron96g/json-filter-go/spec/schema/filter.schema.json",
+  "title": "JSON-Filter filter document",
+  "description": "Syntax of JSON-Filter filter documents (reference: telekom/JSON-Filter@ff38a57). This schema is an approximation: object key order, the JsonPath grammar, the Java regex dialect and the complexity limit cannot be expressed exactly. See docs/jsonschema-feasibility.md for the measured agreement with the reference.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/operator"
+    },
+    {
+      "type": "null",
+      "description": "The reference parses a JSON null document to 'no filter' without error."
+    }
+  ],
+  "$defs": {
+    "operator": {
+      "type": "object",
+      "description": "An operator node. The reference only looks at the first key; this schema requires exactly one.",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "patternProperties": {
+        "^(?:[aA][nN][dD]|[oO][rR])$": {
+          "$ref": "#/$defs/children"
+        },
+        "^(?:[eE][qQ]|[nN][eE]|[lL][tTeE]|[gG][tTeE]|[cC][tT]|[nN][cC][tT])$": {
+          "$ref": "#/$defs/comparison"
+        },
+        "^[rR][xX]$": {
+          "$ref": "#/$defs/regexComparison"
+        },
+        "^(?:[iIı]|[nN][iIı])[nN]$": {
+          "$ref": "#/$defs/listComparison"
+        }
+      },
+      "additionalProperties": false
+    },
+    "children": {
+      "description": "Children of and/or. The reference iterates any JSON container: array items or object values; scalars and null yield no children.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operator"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/operator"
+          }
+        },
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "field",
+        "value"
+      ],
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/jsonPath"
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        }
+      }
+    },
+    "regexComparison": {
+      "type": "object",
+      "required": [
+        "field",
+        "value"
+      ],
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/jsonPath"
+        },
+        "value": {
+          "type": "string",
+          "format": "regex",
+          "description": "A java.util.regex pattern (approximated by ECMA-262 syntax)."
+        }
+      }
+    },
+    "listComparison": {
+      "type": "object",
+      "required": [
+        "field",
+        "value"
+      ],
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/jsonPath"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      }
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      ]
+    },
+    "jsonPath": {
+      "type": "string",
+      "description": "A Jayway JsonPath. Approximation: filter expressions are only checked for balanced parentheses up to one nesting level.",
+      "pattern": "^(?:[$@]|(?=[^\\s$@.\\[]))(?:(?:^|\\.\\.?)(?:[^.\\[\\]()\\s'\"]+(?:\\(\\))?|\\*)|\\.?\\.?\\[\\s*(?:\\*|-?\\d+(?:\\s*,\\s*-?\\d+)*|-?\\d*\\s*:\\s*-?\\d*(?:\\s*:\\s*-?\\d+)?|(?:'(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\")(?:\\s*,\\s*(?:'(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\"))*|\\?\\((?:[^()]|\\([^()]*\\))*(?:[^()=<>!~&|\\s]|\\([^()]*\\))\\s*\\))\\s*\\])*\\s*$"
+    }
+  }
+}

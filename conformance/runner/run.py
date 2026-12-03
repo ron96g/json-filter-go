@@ -45,8 +45,11 @@ def load_json(text: str) -> Any:
     return json.loads(text, parse_float=Decimal, parse_constant=Decimal)
 
 
-def dump_json(value: Any, indent: int | None = None, _level: int = 0) -> str:
-    """Serializes JSON, preserving the lexical kind of numbers (ints stay ints, decimals stay decimals)."""
+def dump_json(value: Any, indent: int | None = None, _level: int = 0, ascii: bool = False) -> str:
+    """Serializes JSON, preserving the lexical kind of numbers (ints stay ints, decimals stay decimals).
+
+    With ascii=True every non-ASCII character is escaped (used for protocol lines).
+    """
     if value is None:
         return "null"
     if value is True:
@@ -63,15 +66,15 @@ def dump_json(value: Any, indent: int | None = None, _level: int = 0) -> str:
     if isinstance(value, float):
         raise TypeError("floats are not allowed, use Decimal")
     if isinstance(value, str):
-        return json.dumps(value, ensure_ascii=False)
+        return json.dumps(value, ensure_ascii=ascii)
     if isinstance(value, (list, dict)):
         if not value:
             return "[]" if isinstance(value, list) else "{}"
         if isinstance(value, list):
-            items = [dump_json(v, indent, _level + 1) for v in value]
+            items = [dump_json(v, indent, _level + 1, ascii) for v in value]
             open_, close = "[", "]"
         else:
-            items = [json.dumps(k, ensure_ascii=False) + ": " + dump_json(v, indent, _level + 1)
+            items = [json.dumps(k, ensure_ascii=ascii) + ": " + dump_json(v, indent, _level + 1, ascii)
                      for k, v in value.items()]
             open_, close = "{", "}"
         if indent is None:
@@ -252,7 +255,7 @@ def to_requests(case: dict) -> list[tuple[dict, dict, dict | None]]:
 
 def run_adapter(command: str, requests: list[dict], cwd: str | None) -> tuple[dict, list[dict]]:
     hello = {"id": "$hello", "hello": True}
-    lines = [dump_json(hello)] + [dump_json(r) for r in requests]
+    lines = [dump_json(hello, ascii=True)] + [dump_json(r, ascii=True) for r in requests]
     proc = subprocess.run(
         command,
         input=("\n".join(lines) + "\n").encode("utf-8"),
@@ -298,9 +301,14 @@ def check(req: dict, case: dict, payload: dict | None, resp: dict, golden: dict 
         return "error", [f"adapter error: {resp['adapterError']}"], []
     if "unsupported" in resp:
         return "unsupported", [str(resp["unsupported"])], []
+    partial = None
+    if isinstance(resp.get("evaluate"), dict) and "unsupported" in resp["evaluate"]:
+        # The adapter answered the build but cannot evaluate: check everything else, then report unsupported.
+        partial = str(resp["evaluate"]["unsupported"])
+        resp = {k: v for k, v in resp.items() if k != "evaluate"}
 
     expect: dict[str, Any] = dict(case.get("expect", {}))
-    if payload is not None and "expect" in payload:
+    if payload is not None and "expect" in payload and partial is None:
         expect["evaluate"] = payload["expect"]
     deviations = [d for d in case.get("deviations", []) + (payload or {}).get("deviations", [])
                   if d["impl"] == impl]
@@ -308,6 +316,8 @@ def check(req: dict, case: dict, payload: dict | None, resp: dict, golden: dict 
     for d in deviations:
         skip_golden.update(d.get("sections", []))
         expect.update(d.get("expect", {}))
+    if partial is not None:
+        expect.pop("evaluate", None)
 
     actual = project({k: v for k, v in resp.items() if k != "id"}, profile)
     problems = ["spec " + p for p in subset_diff(project(expect, profile), actual)]
@@ -317,14 +327,18 @@ def check(req: dict, case: dict, payload: dict | None, resp: dict, golden: dict 
         if recorded is None:
             problems.append("golden: no recorded response")
         else:
-            g = project(strip_non_normative({k: v for k, v in recorded.items() if k != "id"}), profile)
+            g = project(strip_non_normative({k: v for k, v in recorded.items()
+                                             if k != "id" and not (partial is not None and k == "evaluate")}), profile)
             a = strip_non_normative(actual)
             for sec in sorted(set(g) | set(a)):
                 if sec in skip_golden:
                     continue
                 problems.extend(f"golden {sec}{p[1:]}" for p in full_diff(g.get(sec), a.get(sec)))
-    status = "fail" if problems else ("deviation" if deviations else "pass")
-    return status, problems, [d["reason"] for d in deviations]
+    if problems:
+        return "fail", problems, [d["reason"] for d in deviations]
+    if partial is not None:
+        return "unsupported", [partial], []
+    return ("deviation" if deviations else "pass"), problems, [d["reason"] for d in deviations]
 
 
 # --------------------------------------------------------------------------- main

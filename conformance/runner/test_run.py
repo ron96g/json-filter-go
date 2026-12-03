@@ -79,6 +79,14 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(run.check(req, case, payload, resp, golden, "x", "match")[0], "pass")
         self.assertEqual(run.check(req, case, payload, resp, golden, "x", "full")[0], "fail")
 
+    def test_partially_unsupported(self):
+        req, case, payload = run.to_requests(self.CASE)[0]
+        golden = {"c#p": {"id": "c#p", "build": {"ok": True}, "evaluate": {"match": True}}}
+        resp = {"id": "c#p", "build": {"ok": True}, "evaluate": {"unsupported": "why"}}
+        self.assertEqual(run.check(req, case, payload, resp, golden, "x", "match"), ("unsupported", ["why"], []))
+        resp = {"id": "c#p", "build": {"ok": False}, "evaluate": {"unsupported": "why"}}
+        self.assertEqual(run.check(req, case, payload, resp, golden, "x", "match")[0], "fail", "build is still checked")
+
     def test_adapter_error_and_unsupported(self):
         req, case, payload = run.to_requests(self.CASE)[0]
         self.assertEqual(run.check(req, case, payload, {"id": "c#p", "adapterError": "boom"}, None, "x", "full")[0], "error")

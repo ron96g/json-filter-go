@@ -17,6 +17,8 @@ run.py ── JSON lines ──▶ adapter (java | go | jsonschema | …) ──
 
 Rules:
 
+* Request lines contain only ASCII (the runner escapes all other characters), so no line terminator other than
+  `\n` (e.g. U+2028) can occur. Adapters should still split on `\n` only.
 * Exactly one response line per request line, in the same order, echoing `id`.
 * Anything that is not a protocol message (logging, warnings) must go to `stderr`.
 * The adapter must not crash on a request; unexpected adapter failures are reported as

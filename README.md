@@ -14,7 +14,7 @@ The work happens in three phases, each delivered through its own issue and pull 
 | Phase | Goal                                                                                  | Status                          |
 |-------|---------------------------------------------------------------------------------------|---------------------------------|
 | 1     | Agnostic conformance suite, confirmed against Java, 100 % coverage of reachable code  | see [Java baseline](docs/proofs/java-coverage.md) |
-| 2     | Can the filter language be expressed as JSON Schema? Run the suite against it          | planned |
+| 2     | Can the filter language be expressed as JSON Schema? Run the suite against it          | partially — see [JSON Schema feasibility](docs/jsonschema-feasibility.md) |
 | 3     | Go implementation, verified by the same suite                                          | planned |
 
 ## How the proof works
@@ -44,6 +44,7 @@ conformance/cases/       the agnostic test cases (JSON)
 conformance/golden/      recorded responses of the reference implementation
 conformance/runner/      runner (Python standard library only) and its self-tests
 adapters/java/           adapter for the Java reference (+ binding tests)
+adapters/jsonschema/     JSON Schema experiment: filter-to-schema compiler + adapter (Node.js)
 upstream/JSON-Filter/    git submodule: the reference implementation, pinned
 scripts/                 entry points (java-baseline.sh, …)
 docs/                    proofs, findings, architecture decision records
@@ -57,6 +58,7 @@ Requirements: Python ≥ 3.9, JDK 21 (Gradle finds or provisions it via toolchai
 git submodule update --init
 python3 -m unittest discover -s conformance/runner -p 'test_*.py'   # runner self-tests
 ./scripts/java-baseline.sh                                         # suite + coverage against Java
+./scripts/jsonschema-feasibility.sh                                # suite against the JSON Schema experiment (Node.js ≥ 22)
 ```
 
 Any implementation can be checked by providing an adapter (see [spec/protocol.md](spec/protocol.md)):
