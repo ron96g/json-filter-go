@@ -1,0 +1,59 @@
+internal/jsonpath/api_test.go
+  s_810e1f22d241d1::t_0824c5e95344e3 1-131
+internal/jsonpath/charindex.go
+  s_810e1f22d241d1::t_6fafbc8decabc2 1-230
+internal/jsonpath/corpus_data_test.go
+  s_810e1f22d241d1::t_dc423d8c495add 1-6772
+internal/jsonpath/differential_test.go
+  s_810e1f22d241d1::t_4b34a58720aa56 1-190
+internal/jsonpath/errors.go
+  s_810e1f22d241d1::t_1141e14ad4f9bb 1-201
+internal/jsonpath/functions.go
+  s_810e1f22d241d1::t_9c804f47441de2 1-398
+internal/jsonpath/javautil.go
+  s_810e1f22d241d1::t_2956f15987e73a 1-545
+internal/jsonpath/nodes.go
+  s_810e1f22d241d1::t_d5a85b9cd6511c 1-693
+internal/jsonpath/path.go
+  s_810e1f22d241d1::t_f6523905aede09 1-164
+internal/jsonpath/testdata/oracle/.gitignore
+  s_810e1f22d241d1::t_7f3038d05f88d0 1
+internal/jsonpath/testdata/oracle/corpus.py
+  s_810e1f22d241d1::t_dd8e15b0c63d61 1-581
+internal/jsonpath/testdata/oracle/gen.sh
+  s_49b3756f77dcbf::t_941c3ad0632f1f 1-35
+internal/jsonpath/testdata/oracle/gen_go.py
+  s_810e1f22d241d1::t_a259ff9c8c3886 1-40
+internal/jsonpath/tokens.go
+  s_810e1f22d241d1::t_52c2a15458b1ba 1-568
+internal/jsonpath/compiler.go
+  s_49b3756f77dcbf::t_ac73c1c2cd9d84 1-536
+internal/jsonpath/filter.go
+  s_49b3756f77dcbf::t_29077d91299f98 1-458
+internal/jsonpath/testdata/oracle/Oracle.java
+  s_49b3756f77dcbf::t_209ad06ab34115 1-164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "3c2698da07fa8d8cedb404be1307a38892979530",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    },
+    "s_810e1f22d241d1": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "f22e4cc3-c885-4381-a041-19e9f5db0188",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
