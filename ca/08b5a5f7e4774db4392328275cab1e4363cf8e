@@ -1,0 +1,25 @@
+.github/workflows/conformance.yml
+  s_49b3756f77dcbf::t_25f72b61043c39 30-32,56-74
+docs/proofs/jsonschema-expected.json
+  s_49b3756f77dcbf::t_17458a8f0f586d 1-482
+scripts/check_expected_results.py
+  s_49b3756f77dcbf::t_42d977ffa99439 1-47
+scripts/jsonschema-feasibility.sh
+  s_49b3756f77dcbf::t_9bd24f2bd11862 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "ca08b5a5f7e4774db4392328275cab1e4363cf8e",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
