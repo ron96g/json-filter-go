@@ -1,0 +1,23 @@
+docs/jsonschema-feasibility.md
+  s_49b3756f77dcbf::t_4c4b5b7b95915f 1-160
+README.md
+  s_49b3756f77dcbf::t_7318c6aa526601 17,47,61
+docs/adr/0004-json-schema-is-not-the-normative-format.md
+  s_49b3756f77dcbf::t_5cffeea46778e1 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "8b143b2b2799a9f84aa5a837faee566543058d89",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
