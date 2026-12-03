@@ -1,0 +1,28 @@
+conformance/runner/run.py
+  s_49b3756f77dcbf::t_a8e74a8d8e2bad 1-426
+  s_49b3756f77dcbf::t_c64eab305723f1 427-429
+spec/protocol.md
+  s_49b3756f77dcbf::t_3324009b929e81 1-139
+conformance/runner/test_run.py
+  s_49b3756f77dcbf::t_3dc918a7eb2b3e 1-143
+conformance/README.md
+  s_49b3756f77dcbf::t_749ba129db1ec0 1-62
+spec/schema/case-file.schema.json
+  s_49b3756f77dcbf::t_f9c061d7619216 1-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "8d7aa53cd6b635d8e8bebb2627a3955e152b1dde",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
