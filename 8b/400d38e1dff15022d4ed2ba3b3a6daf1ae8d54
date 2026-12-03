@@ -1,0 +1,35 @@
+README.md
+  s_49b3756f77dcbf::t_02181bd8818784 18-38,51,54-58,72-74,82,89-92
+docs/adr/0004-json-schema-is-not-the-normative-format.md
+  s_49b3756f77dcbf::t_32dfa550e1a635 20
+docs/findings.md
+  s_49b3756f77dcbf::t_2d26308c728d66 43-54
+docs/jsonschema-feasibility.md
+  s_49b3756f77dcbf::t_aaef038ae4830c 34,38-39,41,43-44,46,48,53,55-57
+docs/proofs/go-coverage.md
+  s_49b3756f77dcbf::t_940feb0a0a9967 1-87
+docs/proofs/java-coverage.md
+  s_49b3756f77dcbf::t_d4cfe62fa9d196 19,38
+spec/SPEC.md
+  s_49b3756f77dcbf::t_bcb000c05883ef 198-202,210-216,228
+docs/adr/0005-go-port-reproduces-dependency-semantics.md
+  s_49b3756f77dcbf::t_5a3fae0ba55095 1-39
+docs/deviations.md
+  s_49b3756f77dcbf::t_ba84a7bbba10e4 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "8b400d38e1dff15022d4ed2ba3b3a6daf1ae8d54",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
