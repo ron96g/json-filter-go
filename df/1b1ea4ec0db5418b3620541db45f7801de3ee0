@@ -1,0 +1,29 @@
+adapters/jsonschema/translate.mjs
+  s_49b3756f77dcbf::t_6bd1f12ffe67b3 1-444
+  s_49b3756f77dcbf::t_e40009dfe9844e 445-451
+adapters/jsonschema/adapter.mjs
+  s_49b3756f77dcbf::t_8cd3722eb422d9 1-90
+  s_49b3756f77dcbf::t_6a31cdcd6a756b 91-98
+REUSE.toml
+  s_49b3756f77dcbf::t_dd4ddbb2cb00e8 9
+adapters/jsonschema/package-lock.json
+  s_49b3756f77dcbf::t_ae3733dcf4fde4 1-106
+adapters/jsonschema/package.json
+  s_49b3756f77dcbf::t_fbd84bebf409a6 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "df1b1ea4ec0db5418b3620541db45f7801de3ee0",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
