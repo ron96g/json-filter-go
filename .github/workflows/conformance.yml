@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Deutsche Telekom AG
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Conformance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    name: Runner self-tests and case schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Runner self-tests
+        run: python3 -m unittest discover -s conformance/runner -p 'test_*.py'
+      - name: Validate case files against their JSON Schema
+        run: npx --yes ajv-cli@5.0.0 validate --spec=draft2020 --strict=false -s spec/schema/case-file.schema.json -d "conformance/cases/*.json"
+
+  java-reference:
+    name: Java reference (oracle + coverage proof)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run suite against the reference with JaCoCo
+        run: ./scripts/java-baseline.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: java-reference
+          path: build/java/
