@@ -1,0 +1,49 @@
+conformance/cases/01-parse-structure.json
+  s_49b3756f77dcbf::t_c3eb56bedd2d97 1-292
+conformance/cases/03-parse-validation.json
+  s_49b3756f77dcbf::t_ae5fb1252aaa23 1-170
+  s_49b3756f77dcbf::t_b7d97954501aa4 171-640
+conformance/cases/02-parse-values.json
+  s_49b3756f77dcbf::t_0913b2d4a21ac8 1-174
+  s_49b3756f77dcbf::t_907c7cafeb328a 175-189
+conformance/cases/04-complexity.json
+  s_49b3756f77dcbf::t_131f06fba9900a 1-1993
+conformance/cases/05-eval-equality.json
+  s_49b3756f77dcbf::t_c50d1b132bcedf 1-720
+conformance/cases/06-eval-ordering.json
+  s_49b3756f77dcbf::t_b4612f64a0d9a6 1-954
+conformance/cases/07-eval-regex.json
+  s_49b3756f77dcbf::t_58fc2f8d22d96f 1-1301
+conformance/cases/08-eval-membership.json
+  s_49b3756f77dcbf::t_8996cc80b4b70d 1-456
+conformance/cases/09-eval-contains.json
+  s_49b3756f77dcbf::t_a0b9143480b99a 1-584
+conformance/cases/10-eval-logic.json
+  s_49b3756f77dcbf::t_1cb71914386988 1-363
+conformance/cases/11-eval-jsonpath.json
+  s_49b3756f77dcbf::t_fcdec0b60fbb9a 1-3761
+conformance/cases/12-eval-numbers.json
+  s_49b3756f77dcbf::t_be83e2739f3b91 1-480
+conformance/cases/13-eval-payload.json
+  s_49b3756f77dcbf::t_9c18444ffc2c66 1-268
+conformance/cases/14-construct.json
+  s_49b3756f77dcbf::t_fa2eef63951f8c 1-830
+conformance/golden/reference.json
+  s_49b3756f77dcbf::t_ff05087a602be8 1-16071
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "067538e2a72839a29d309fb7e542bc0bcbb2d417",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
