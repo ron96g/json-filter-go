@@ -72,3 +72,58 @@ jobs:
         with:
           name: jsonschema
           path: build/jsonschema/
+
+  go:
+    name: Go port (tests, conformance, coverage proof)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Format and static checks
+        run: |
+          test -z "$(gofmt -l $(git ls-files '*.go'))"
+          go vet ./...
+          go run honnef.co/go/tools/cmd/staticcheck@2026.1 ./...
+      - name: Unit, oracle and binding tests
+        run: go test -race ./...
+      - name: Conformance suite and coverage proof
+        run: ./scripts/go-conformance.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go
+          path: build/go/
+
+  differential:
+    name: Differential test Java vs. Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build adapters
+        run: |
+          (cd adapters/java && ./gradlew --quiet conformanceTools)
+          go build -o build/go/jsonfilter-conformance ./cmd/jsonfilter-conformance
+      - name: Random requests (seeds 1-3)
+        run: |
+          for seed in 1 2 3; do
+            python3 scripts/differential.py --reference scripts/java-adapter.sh --candidate build/go/jsonfilter-conformance --seed $seed -n 5000
+          done
+
