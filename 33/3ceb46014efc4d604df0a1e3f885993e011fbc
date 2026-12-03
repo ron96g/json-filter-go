@@ -1,0 +1,20 @@
+spec/schema/filter.schema.json
+  s_49b3756f77dcbf::t_7228c1e0478716 1-68
+  s_49b3756f77dcbf::t_83eeb71b3ec1a9 69-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "333ceb46014efc4d604df0a1e3f885993e011fbc",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
