@@ -1,0 +1,37 @@
+binding_test.go
+  s_49b3756f77dcbf::t_ad7812b5df3e29 1-117
+cmd/jsonfilter-conformance/main.go
+  s_49b3756f77dcbf::t_18f1b4ab3df3bb 1-343
+errors.go
+  s_49b3756f77dcbf::t_e15d459960b7b1 1-156
+example_test.go
+  s_49b3756f77dcbf::t_02c5513cfc5b80 1-68
+go.mod
+  s_49b3756f77dcbf::t_49646d1c30a90e 1-13
+go.sum
+  s_49b3756f77dcbf::t_293acf82768461 1-8
+goconv.go
+  s_49b3756f77dcbf::t_38855d8254aea8 1-45
+operator.go
+  s_49b3756f77dcbf::t_b822f7c10cf5c9 1-542
+parse.go
+  s_49b3756f77dcbf::t_f280435a4090ff 1-231
+kind.go
+  s_49b3756f77dcbf::t_f420fdebdd0027 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "950fbcd0bd8c7aa08a1a4cbd32fc2b4303a31e9d",
+  "prompts": {},
+  "sessions": {
+    "s_49b3756f77dcbf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "009fbc3f-4b77-4730-adf7-2e5149d8f3de",
+        "model": "unknown"
+      },
+      "human_author": "Ron Gummich <ron.gummich@telekom.de>"
+    }
+  }
+}
